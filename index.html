@@ -242,22 +242,20 @@
   .social-btn{width:42px;height:42px;border-radius:50%;background:var(--green-deep);color:var(--white);display:flex;align-items:center;justify-content:center;font-size:0.85rem;transition:background 0.15s;font-weight:700}
   .social-btn:hover{background:var(--green-dark)}
 
-
-.social-row .social-btn{position:relative}
-.social-row .css-icon{position:relative;display:inline-block;width:18px;height:18px}
-.social-row .social-instagram .css-icon{border:2px solid currentColor;border-radius:5px}
-.social-row .social-instagram .css-icon::before{content:'';position:absolute;top:50%;left:50%;width:6px;height:6px;margin:-3px 0 0 -3px;border:1.8px solid currentColor;border-radius:50%}
-.social-row .social-instagram .css-icon::after{content:'';position:absolute;top:2px;right:2px;width:2.5px;height:2.5px;border-radius:50%;background:currentColor}
-.social-row .social-facebook .css-icon{width:10px;height:18px}
-.social-row .social-facebook .css-icon::before{content:'';position:absolute;top:2px;left:2px;width:7px;height:15px;border-top:2.4px solid currentColor;border-left:2.4px solid currentColor;border-top-left-radius:4px}
-.social-row .social-facebook .css-icon::after{content:'';position:absolute;top:8px;left:0;width:9px;height:2.2px;background:currentColor}
-.social-row .social-x .css-icon{width:16px;height:16px}
-.social-row .social-x .css-icon::before,.social-row .social-x .css-icon::after{content:'';position:absolute;top:50%;left:0;width:16px;height:2.2px;background:currentColor;border-radius:2px}
-.social-row .social-x .css-icon::before{transform:translateY(-50%) rotate(45deg)}
-.social-row .social-x .css-icon::after{transform:translateY(-50%) rotate(-45deg)}
-.social-row .social-youtube .css-icon{width:20px;height:14px;border:2px solid currentColor;border-radius:4px}
-.social-row .social-youtube .css-icon::before{content:'';position:absolute;top:50%;left:50%;transform:translate(-35%,-50%);width:0;height:0;border-style:solid;border-width:3.5px 0 3.5px 6px;border-color:transparent transparent transparent currentColor}
-
+  .social-row .social-btn{position:relative}
+  .social-row .css-icon{position:relative;display:inline-block;width:18px;height:18px}
+  .social-row .social-instagram .css-icon{border:2px solid currentColor;border-radius:5px}
+  .social-row .social-instagram .css-icon::before{content:'';position:absolute;top:50%;left:50%;width:6px;height:6px;margin:-3px 0 0 -3px;border:1.8px solid currentColor;border-radius:50%}
+  .social-row .social-instagram .css-icon::after{content:'';position:absolute;top:2px;right:2px;width:2.5px;height:2.5px;border-radius:50%;background:currentColor}
+  .social-row .social-facebook .css-icon{width:10px;height:18px}
+  .social-row .social-facebook .css-icon::before{content:'';position:absolute;top:2px;left:2px;width:7px;height:15px;border-top:2.4px solid currentColor;border-left:2.4px solid currentColor;border-top-left-radius:4px}
+  .social-row .social-facebook .css-icon::after{content:'';position:absolute;top:8px;left:0;width:9px;height:2.2px;background:currentColor}
+  .social-row .social-x .css-icon{width:16px;height:16px}
+  .social-row .social-x .css-icon::before,.social-row .social-x .css-icon::after{content:'';position:absolute;top:50%;left:0;width:16px;height:2.2px;background:currentColor;border-radius:2px}
+  .social-row .social-x .css-icon::before{transform:translateY(-50%) rotate(45deg)}
+  .social-row .social-x .css-icon::after{transform:translateY(-50%) rotate(-45deg)}
+  .social-row .social-youtube .css-icon{width:20px;height:14px;border:2px solid currentColor;border-radius:4px}
+  .social-row .social-youtube .css-icon::before{content:'';position:absolute;top:50%;left:50%;transform:translate(-35%,-50%);width:0;height:0;border-style:solid;border-width:3.5px 0 3.5px 6px;border-color:transparent transparent transparent currentColor}
 
   /* NEWSLETTER */
   .newsletter{padding:64px 0;background:var(--green-deep);color:var(--white);text-align:center}
@@ -284,6 +282,19 @@
   .footer-bottom-links{display:flex;gap:20px}
   .footer-bottom-links a{font-size:0.8rem;color:rgba(255,255,255,0.45)}
   .footer-bottom-links a:hover{color:var(--white)}
+
+  /* FORMSPREE POPUP MODAL */
+  .form-modal-overlay{position:fixed;inset:0;background:rgba(27,74,27,0.65);backdrop-filter:blur(3px);z-index:1000;display:none;align-items:center;justify-content:center;padding:20px}
+  .form-modal-overlay.open{display:flex}
+  .form-modal{background:var(--white);border-radius:var(--radius-lg);max-width:480px;width:100%;padding:32px 28px;box-shadow:0 20px 48px rgba(0,0,0,0.22);text-align:center;position:relative;border-top:5px solid var(--green-deep);animation:modalPop 0.22s ease-out}
+  @keyframes modalPop{from{opacity:0;transform:scale(0.95) translateY(8px)}to{opacity:1;transform:scale(1) translateY(0)}}
+  .form-modal-close{position:absolute;top:14px;right:14px;width:32px;height:32px;border-radius:50%;border:none;background:var(--green-light);color:var(--green-deep);font-size:1.1rem;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center}
+  .form-modal-close:hover{background:var(--green-deep);color:var(--white)}
+  .form-modal-icon{width:64px;height:64px;border-radius:50%;background:var(--green-light);color:var(--green-deep);font-size:2rem;display:flex;align-items:center;justify-content:center;margin:0 auto 18px;font-weight:700}
+  .form-modal-icon.error{background:#FDECEC;color:#B42318}
+  .form-modal h3{font-size:1.45rem;margin-bottom:10px;color:var(--green-deep)}
+  .form-modal p{font-size:0.95rem;color:var(--text-grey);margin-bottom:22px}
+  .form-modal-badge{display:inline-block;font-size:0.75rem;color:var(--green-mid);background:var(--green-light);padding:4px 12px;border-radius:100px;margin-bottom:18px;font-weight:600}
 
   /* DEV NOTE */
   .dev-note{background:#FFF8E8;border:1.5px dashed #E8A800;border-radius:var(--radius);padding:14px 18px;margin:20px 0;font-size:0.83rem;color:#7A5500;display:flex;gap:10px}
@@ -353,7 +364,7 @@
         <div class="hero-slide" style="background-image:url('img/hero/DSC_0233 (2).JPG')"></div>
         <div class="hero-slide" style="background-image:url('img/hero/DSC_0231.JPG')"></div>
         <div class="hero-slide" style="background-image:url('img/hero/DSC_0234 (2).JPG')"></div>
-        <div class="hero-slide" style="background-image:url('img/hero/DSC_0230.JPG.JPG')"></div>
+        <div class="hero-slide" style="background-image:url('img/hero/DSC_0230.JPG')"></div>
         <div class="hero-slide" style="background-image:url('img/hero/DSC_0077.JPG')"></div>
         <div class="hero-slide" style="background-image:url('img/hero/DSC_0240.JPG')"></div>
         <div class="hero-slide" style="background-image:url('img/hero/DSC_0243.JPG')"></div>
@@ -465,7 +476,7 @@
           <div class="card-body"><h3>Conservation Education &amp; Awareness</h3><p>Inspiring environmental stewardship through immersive nature education, citizen engagement, workshops, and outreach for all age groups.</p><a href="#" class="card-link" onclick="showPage('projects')">Read More →</a></div>
         </div>
         <div class="card">
-          <div class="card-image"><img src="img\07BiodiversityResearch\07BiodiversityResearch.jpeg" alt="Biodiversity Research"></div>
+          <div class="card-image"><img src="img/07BiodiversityResearch/07BiodiversityResearch.jpeg" alt="Biodiversity Research"></div>
           <div class="card-body"><h3>Biodiversity Research &amp; Monitoring</h3><p>Generating scientific knowledge through field surveys, ecological monitoring, and species documentation to guide conservation action.</p><a href="#" class="card-link" onclick="showPage('projects')">Read More →</a></div>
         </div>
       </div>
@@ -509,7 +520,7 @@
     <div class="container">
       <h2>Stay Connected</h2>
       <p>Project updates, species highlights and stories from the field — delivered to your inbox.</p>
-      <form class="newsletter-form" action="https://formspree.io/f/mljnbjkv" method="POST" id="newsletterForm"  target="_blank">
+      <form class="newsletter-form" action="https://formspree.io/f/mljnbjkv" method="POST" id="newsletterForm">
         <input type="hidden" name="_subject" value="KCT Stay Connected Newsletter Subscription">
         <input type="email" name="email" placeholder="Your email address" required>
         <button type="submit" class="btn btn-donate">Subscribe</button>
@@ -775,7 +786,9 @@
 
       <!-- 3F: Biodiversity Research -->
       <div class="project-block reverse" data-category="Biodiversity Research">
-        <div class="project-visual"><span class="img-icon">🔭</span><span>Field survey / research imagery</span></div>
+        <div class="project-visual">
+		<img src="img/07BiodiversityResearch/07BiodiversityResearch.jpeg" alt="Biodiversity Research">
+		</div>
         <div class="project-text">
           <span class="eyebrow">Scientific Research</span>
           <h2>Biodiversity Research</h2>
@@ -1013,7 +1026,7 @@
 		
           <span class="eyebrow">Send Us a Message</span>
           <h2>Contact Form</h2>
-		  <form action="https://formspree.io/f/mljnbjkv" method="POST" id="contactForm"  target="_blank">
+		  <form action="https://formspree.io/f/mljnbjkv" method="POST" id="contactForm">
           <div style="margin-top:28px">
             <div class="form-group"><label for="contactName">Full Name</label><input id="contactName" name="name" type="text" placeholder="Your full name" required></div>
             <div class="form-group"><label for="contactEmail">Email Address</label><input id="contactEmail" name="email" type="email" placeholder="your@email.com" required></div>
@@ -1105,6 +1118,18 @@
     </div>
   </div>
 </footer>
+
+<!-- FORMSPREE SUBMISSION POPUP MODAL -->
+<div class="form-modal-overlay" id="formModalOverlay" role="dialog" aria-modal="true" aria-labelledby="formModalTitle">
+  <div class="form-modal">
+    <button type="button" class="form-modal-close" id="formModalClose" aria-label="Close popup">&times;</button>
+    <div class="form-modal-icon" id="formModalIcon">&#10003;</div>
+    <span class="form-modal-badge" id="formModalBadge">Formspree Submission Confirmed</span>
+    <h3 id="formModalTitle">Thank You!</h3>
+    <p id="formModalMessage">Your submission has been received. We appreciate you connecting with Kaadu Conservation Trust.</p>
+    <button type="button" class="btn btn-primary" id="formModalOkBtn">Stay on Page</button>
+  </div>
+</div>
 
 <script>
   function updateActiveNav(id){
@@ -1280,6 +1305,98 @@
     heroEl.addEventListener('mouseenter', function() { if (heroAutoTimer) clearInterval(heroAutoTimer); });
     heroEl.addEventListener('mouseleave', resetHeroAutoSlide);
   }
+
+  /* AJAX FORMSPREE SUBMISSION WITH POPUP MODAL (STAYS ON CURRENT PAGE) */
+  (function initFormspreePopups(){
+    var overlay = document.getElementById('formModalOverlay');
+    var closeBtn = document.getElementById('formModalClose');
+    var okBtn = document.getElementById('formModalOkBtn');
+    var modalIcon = document.getElementById('formModalIcon');
+    var modalBadge = document.getElementById('formModalBadge');
+    var modalTitle = document.getElementById('formModalTitle');
+    var modalMessage = document.getElementById('formModalMessage');
+
+    if(!overlay) return;
+
+    function openFormModal(options){
+      modalIcon.innerHTML = options.isError ? '!' : '&#10003;';
+      modalIcon.classList.toggle('error', !!options.isError);
+      modalBadge.textContent = options.badge || 'Formspree Submission Confirmed';
+      modalTitle.textContent = options.title || 'Thank You!';
+      modalMessage.textContent = options.message || 'Your submission has been received.';
+      overlay.classList.add('open');
+      okBtn.focus();
+    }
+
+    function closeFormModal(){
+      overlay.classList.remove('open');
+    }
+
+    closeBtn.addEventListener('click', closeFormModal);
+    okBtn.addEventListener('click', closeFormModal);
+    overlay.addEventListener('click', function(e){
+      if(e.target === overlay) closeFormModal();
+    });
+    document.addEventListener('keydown', function(e){
+      if(e.key === 'Escape' && overlay.classList.contains('open')) closeFormModal();
+    });
+
+    document.querySelectorAll('form[action="https://formspree.io/f/mljnbjkv"]').forEach(function(form){
+      form.removeAttribute('target');
+      form.addEventListener('submit', function(e){
+        e.preventDefault();
+        var submitBtn = form.querySelector('button[type="submit"]');
+        var originalBtnText = submitBtn ? submitBtn.textContent : '';
+        if(submitBtn){
+          submitBtn.disabled = true;
+          submitBtn.textContent = 'Sending...';
+        }
+
+        var isNewsletter = form.id === 'newsletterForm';
+        var formData = new FormData(form);
+
+        fetch(form.action, {
+          method: 'POST',
+          body: formData,
+          headers: { 'Accept': 'application/json' }
+        })
+        .then(function(response){
+          if(response.ok){
+            form.reset();
+            openFormModal({
+              isError: false,
+              badge: 'Thanks! The form was submitted successfully.',
+              title: isNewsletter ? 'Subscribed Successfully!' : 'Message Sent Successfully!',
+              message: isNewsletter
+                ? 'Thank you for subscribing to Kaadu Conservation Trust updates. You will receive project updates, species highlights, and stories from the field.'
+                : 'Thank you for reaching out to Kaadu Conservation Trust. Your message has been submitted and our team will get back to you soon.'
+            });
+          } else {
+            return response.json().then(function(data){
+              var errMsg = (data && data.errors)
+                ? data.errors.map(function(err){ return err.message; }).join(', ')
+                : 'Oops! There was a problem submitting your form. Please try again.';
+              throw new Error(errMsg);
+            });
+          }
+        })
+        .catch(function(err){
+          openFormModal({
+            isError: true,
+            badge: 'Submission Issue',
+            title: 'Unable to Submit',
+            message: err.message || 'There was a network problem submitting your form. Please try again.'
+          });
+        })
+        .finally(function(){
+          if(submitBtn){
+            submitBtn.disabled = false;
+            submitBtn.textContent = originalBtnText;
+          }
+        });
+      });
+    });
+  })();
 </script>
 </body>
 </html>
