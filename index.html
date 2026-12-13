@@ -149,7 +149,10 @@
   .team-role{font-size:0.82rem;color:var(--green-mid);font-weight:600;margin-bottom:8px}
   .team-tags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
   .tag{background:var(--green-light);color:var(--green-deep);font-size:0.72rem;font-weight:600;padding:3px 10px;border-radius:100px}
-  .team-body p{font-size:0.86rem;color:var(--text-grey);margin:0}
+  .team-body p{font-size:0.86rem;color:var(--text-grey);margin:0 0 8px}
+  .team-body p:last-child{margin-bottom:0}
+  .read-more-btn{display:inline-block;margin-top:8px;font-size:0.84rem;font-weight:600;color:var(--green-deep);background:none;border:none;padding:0;cursor:pointer;text-decoration:underline;text-underline-offset:2px}
+  .read-more-btn:hover{color:var(--green-mid)}
 
   /* PILLARS */
   .pillars-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:24px;margin-top:48px}
@@ -238,6 +241,23 @@
   .social-row{display:flex;gap:10px;margin-top:24px}
   .social-btn{width:42px;height:42px;border-radius:50%;background:var(--green-deep);color:var(--white);display:flex;align-items:center;justify-content:center;font-size:0.85rem;transition:background 0.15s;font-weight:700}
   .social-btn:hover{background:var(--green-dark)}
+
+
+.social-row .social-btn{position:relative}
+.social-row .css-icon{position:relative;display:inline-block;width:18px;height:18px}
+.social-row .social-instagram .css-icon{border:2px solid currentColor;border-radius:5px}
+.social-row .social-instagram .css-icon::before{content:'';position:absolute;top:50%;left:50%;width:6px;height:6px;margin:-3px 0 0 -3px;border:1.8px solid currentColor;border-radius:50%}
+.social-row .social-instagram .css-icon::after{content:'';position:absolute;top:2px;right:2px;width:2.5px;height:2.5px;border-radius:50%;background:currentColor}
+.social-row .social-facebook .css-icon{width:10px;height:18px}
+.social-row .social-facebook .css-icon::before{content:'';position:absolute;top:2px;left:2px;width:7px;height:15px;border-top:2.4px solid currentColor;border-left:2.4px solid currentColor;border-top-left-radius:4px}
+.social-row .social-facebook .css-icon::after{content:'';position:absolute;top:8px;left:0;width:9px;height:2.2px;background:currentColor}
+.social-row .social-x .css-icon{width:16px;height:16px}
+.social-row .social-x .css-icon::before,.social-row .social-x .css-icon::after{content:'';position:absolute;top:50%;left:0;width:16px;height:2.2px;background:currentColor;border-radius:2px}
+.social-row .social-x .css-icon::before{transform:translateY(-50%) rotate(45deg)}
+.social-row .social-x .css-icon::after{transform:translateY(-50%) rotate(-45deg)}
+.social-row .social-youtube .css-icon{width:20px;height:14px;border:2px solid currentColor;border-radius:4px}
+.social-row .social-youtube .css-icon::before{content:'';position:absolute;top:50%;left:50%;transform:translate(-35%,-50%);width:0;height:0;border-style:solid;border-width:3.5px 0 3.5px 6px;border-color:transparent transparent transparent currentColor}
+
 
   /* NEWSLETTER */
   .newsletter{padding:64px 0;background:var(--green-deep);color:var(--white);text-align:center}
@@ -489,10 +509,11 @@
     <div class="container">
       <h2>Stay Connected</h2>
       <p>Project updates, species highlights and stories from the field — delivered to your inbox.</p>
-      <div class="newsletter-form">
-        <input type="email" placeholder="Your email address">
-        <button class="btn btn-donate">Subscribe</button>
-      </div>
+      <form class="newsletter-form" action="https://formspree.io/f/mljnbjkv" method="POST" id="newsletterForm">
+        <input type="hidden" name="_subject" value="KCT Stay Connected Newsletter Subscription">
+        <input type="email" name="email" placeholder="Your email address" required>
+        <button type="submit" class="btn btn-donate">Subscribe</button>
+      </form>
     </div>
   </section>
 
@@ -645,18 +666,18 @@ At KCT, Guruprasad contributes his professional expertise and community perspect
     <div class="container">
       <p class="section-intro">From restoring rare freshwater swamps and conserving sacred groves to advancing amphibian research, promoting sustainable livelihoods, and reconnecting people with nature through education — our work reflects a holistic approach to conservation across the Western Ghats and beyond.</p>
       <div class="filter-tabs">
-        <button class="filter-tab active">All</button>
-        <button class="filter-tab">Habitat Restoration</button>
-        <button class="filter-tab">Sacred Grove Conservation</button>
-        <button class="filter-tab">Sustainable Beekeeping</button>
-        <button class="filter-tab">Urban Forestry</button>
-        <button class="filter-tab">Amphibian Research</button>
-        <button class="filter-tab">Biodiversity Research</button>
-        <button class="filter-tab">Conservation Education</button>
+        <button class="filter-tab active" data-filter="All">All</button>
+        <button class="filter-tab" data-filter="Habitat Restoration">Habitat Restoration</button>
+        <button class="filter-tab" data-filter="Sacred Grove Conservation">Sacred Grove Conservation</button>
+        <button class="filter-tab" data-filter="Sustainable Beekeeping">Sustainable Beekeeping</button>
+        <button class="filter-tab" data-filter="Urban Forestry">Urban Forestry</button>
+        <button class="filter-tab" data-filter="Amphibian Research">Amphibian Research</button>
+        <button class="filter-tab" data-filter="Biodiversity Research">Biodiversity Research</button>
+        <button class="filter-tab" data-filter="Conservation Education">Conservation Education</button>
       </div>
 
       <!-- 3A: Habitat Restoration -->
-      <div class="project-block">
+      <div class="project-block" data-category="Habitat Restoration">
         <div class="project-visual"><img src="img/03Myristica_swamp/03Myristica_swamp.jpeg" alt="Habitat Restoration — Myristica Swamp"></div>
         <div class="project-text">
           <span class="eyebrow">Habitat Restoration</span>
@@ -669,7 +690,7 @@ At KCT, Guruprasad contributes his professional expertise and community perspect
       </div>
 
       <!-- 3B: Sacred Grove Conservation -->
-      <div class="project-block reverse">
+      <div class="project-block reverse" data-category="Sacred Grove Conservation">
         <div class="project-visual"><img src="img/05Sacred_Groove/05Sacred_Groove.jpeg" alt="Sacred Grove Conservation"></div>
         <div class="project-text">
           <span class="eyebrow">Sacred Grove Conservation</span>
@@ -688,7 +709,7 @@ At KCT, Guruprasad contributes his professional expertise and community perspect
       </div>
 
       <!-- 3C: Beekeeping -->
-      <div class="project-block">
+      <div class="project-block" data-category="Sustainable Beekeeping">
         <div class="project-visual"><img src="img/04Sustainable_Beekeeping/04Sustainable_Beekeeping.JPG" alt="Sustainable Beekeeping & Livelihood Enhancement"></div>
         <div class="project-text">
           <span class="eyebrow">Sustainable Livelihoods</span>
@@ -706,7 +727,7 @@ At KCT, Guruprasad contributes his professional expertise and community perspect
       </div>
 
       <!-- 3D: Urban Forestry -->
-      <div class="project-block reverse">
+      <div class="project-block reverse" data-category="Urban Forestry">
         <div class="project-visual"><img src="img/06Urban_Forestry/06Urban_Forestry.jpeg" alt="Urban Forestry & Native Afforestation"></div>
         <div class="project-text">
           <span class="eyebrow">Urban Forestry</span>
@@ -724,7 +745,7 @@ At KCT, Guruprasad contributes his professional expertise and community perspect
       </div>
 
       <!-- 3E: Amphibian Research -->
-      <div class="project-block">
+      <div class="project-block" data-category="Amphibian Research">
         <div class="project-visual"><img src="img/01Amphibians_Western_Ghats/01Amphibians_Western_Ghats.jpeg" alt="Amphibian Research & Conservation"></div>
         <div class="project-text">
           <span class="eyebrow">Amphibian Conservation</span>
@@ -742,7 +763,7 @@ At KCT, Guruprasad contributes his professional expertise and community perspect
       </div>
 
       <!-- 3F: Biodiversity Research -->
-      <div class="project-block reverse">
+      <div class="project-block reverse" data-category="Biodiversity Research">
         <div class="project-visual"><span class="img-icon">🔭</span><span>Field survey / research imagery</span></div>
         <div class="project-text">
           <span class="eyebrow">Scientific Research</span>
@@ -761,7 +782,7 @@ At KCT, Guruprasad contributes his professional expertise and community perspect
       </div>
 
       <!-- 3G: Conservation Education -->
-      <div class="project-block">
+      <div class="project-block" data-category="Conservation Education">
         <div class="project-visual"><img src="img/02Education_ outreach/02Education_ outreach.jpeg" alt="Conservation Education & Awareness"></div>
         <div class="project-text">
           <span class="eyebrow">Education &amp; Awareness</span>
@@ -979,18 +1000,18 @@ At KCT, Guruprasad contributes his professional expertise and community perspect
       <div class="contact-grid">
         <div>
 		
-          <span class="eyebrow">Send a Message</span>
+          <span class="eyebrow">Send Us a Message</span>
           <h2>Contact Form</h2>
 		  <form action="https://formspree.io/f/mljnbjkv" method="POST" id="contactForm">
           <div style="margin-top:28px">
-            <div class="form-group"><label>Full Name</label><input type="text" placeholder="Your full name"></div>
-            <div class="form-group"><label>Email Address</label><input type="email" placeholder="your@email.com"></div>
+            <div class="form-group"><label for="contactName">Full Name</label><input id="contactName" name="name" type="text" placeholder="Your full name" required></div>
+            <div class="form-group"><label for="contactEmail">Email Address</label><input id="contactEmail" name="email" type="email" placeholder="your@email.com" required></div>
             <div class="form-group">
-              <label>Subject</label>
-              <select><option>General Enquiry</option><option>Media</option><option>Partnership</option><option>Donation</option><option>Volunteer</option><option>Other</option></select>
+              <label for="contactSubject">Subject</label>
+              <select id="contactSubject" name="subject"><option value="General Enquiry">General Enquiry</option><option value="Media">Media</option><option value="Partnership">Partnership</option><option value="Donation">Donation</option><option value="Volunteer">Volunteer</option><option value="Other">Other</option></select>
             </div>
-            <div class="form-group"><label>Message</label><textarea placeholder="Your message..."></textarea></div>
-            <button class="btn btn-primary">Send Message</button>
+            <div class="form-group"><label for="contactMessage">Message</label><textarea id="contactMessage" name="message" placeholder="Your message..." required></textarea></div>
+            <button type="submit" class="btn btn-primary">Send Message</button>
           </div>
 		  </form>
         </div>
@@ -1011,11 +1032,11 @@ At KCT, Guruprasad contributes his professional expertise and community perspect
               <div><strong>Address</strong><span>220/B, 54th Cross, Rajajinagar 4th Block,<br>Bangalore North, Bangalore, Karnataka</span></div>
             </div>
             <p style="margin-top:24px;font-size:0.88rem;font-weight:600;color:var(--green-deep)">Follow Our Work</p>
-            <div class="social-row">
-              <a href="#" class="social-btn" title="Instagram">📷</a>
-              <a href="#" class="social-btn" title="Facebook">fb</a>
-              <a href="#" class="social-btn" title="Twitter/X">𝕏</a>
-              <a href="#" class="social-btn" title="YouTube">▶</a>
+			<div class="social-row">
+              <a href="#" class="social-btn social-instagram" title="Instagram" aria-label="Instagram"><span class="css-icon" aria-hidden="true"></span></a>
+              <a href="#" class="social-btn social-facebook" title="Facebook" aria-label="Facebook"><span class="css-icon" aria-hidden="true"></span></a>
+              <a href="#" class="social-btn social-x" title="Twitter/X" aria-label="Twitter/X"><span class="css-icon" aria-hidden="true"></span></a>
+              <a href="#" class="social-btn social-youtube" title="YouTube" aria-label="YouTube"><span class="css-icon" aria-hidden="true"></span></a>
             </div>
             <p style="margin-top:16px;font-size:0.78rem;color:var(--text-grey)">Designer: Replace with brand-green SVG social icons linked to all active KCT handles.</p>
           </div>
@@ -1108,12 +1129,70 @@ At KCT, Guruprasad contributes his professional expertise and community perspect
     document.getElementById('news-tab').style.display=tabId==='news-tab'?'block':'none';
     document.getElementById('events-tab').style.display=tabId==='events-tab'?'block':'none';
   }
+
+  /* PROJECT FILTERING */
+  function filterProjects(category){
+    document.querySelectorAll('#page-projects .project-block').forEach(function(block){
+      var blockCat = block.getAttribute('data-category');
+      if(category === 'All' || blockCat === category){
+        block.style.display = 'grid';
+      } else {
+        block.style.display = 'none';
+      }
+    });
+  }
   document.querySelectorAll('.filter-tab').forEach(function(tab){
     tab.addEventListener('click',function(){
       document.querySelectorAll('.filter-tab').forEach(function(t){t.classList.remove('active');});
       tab.classList.add('active');
+      var selectedCategory = tab.getAttribute('data-filter') || tab.textContent.trim();
+      filterProjects(selectedCategory);
     });
   });
+
+  /* TEAM CARD "READ MORE..." FOR EXTENDED BIOS */
+  (function initTeamReadMore(){
+    var BIO_CHAR_LIMIT = 260;
+    document.querySelectorAll('.team-card .team-body').forEach(function(body){
+      var bioParas = Array.from(body.querySelectorAll(':scope > p:not(.team-role)'));
+      if(!bioParas.length) return;
+      var fullText = bioParas.map(function(p){ return p.textContent.trim(); }).join('\n\n');
+      if(fullText.length <= BIO_CHAR_LIMIT) return;
+
+      var fullContainer = document.createElement('div');
+      fullContainer.className = 'team-bio-full';
+      fullContainer.style.display = 'none';
+      bioParas.forEach(function(p){
+        fullContainer.appendChild(p);
+      });
+
+      var shortPara = document.createElement('p');
+      shortPara.className = 'team-bio-short';
+      shortPara.textContent = fullText.slice(0, BIO_CHAR_LIMIT).replace(/\s+\S*$/, '') + '...';
+
+      var toggleBtn = document.createElement('button');
+      toggleBtn.type = 'button';
+      toggleBtn.className = 'read-more-btn';
+      toggleBtn.textContent = 'Read More...';
+      toggleBtn.addEventListener('click', function(){
+        var isExpanded = fullContainer.style.display !== 'none';
+        if(isExpanded){
+          fullContainer.style.display = 'none';
+          shortPara.style.display = 'block';
+          toggleBtn.textContent = 'Read More...';
+        } else {
+          shortPara.style.display = 'none';
+          fullContainer.style.display = 'block';
+          toggleBtn.textContent = 'Show Less';
+        }
+      });
+
+      body.appendChild(shortPara);
+      body.appendChild(fullContainer);
+      body.appendChild(toggleBtn);
+    });
+  })();
+
   window.addEventListener('resize',function(){
     if(window.innerWidth>=900){
       var nav=document.querySelector('nav');

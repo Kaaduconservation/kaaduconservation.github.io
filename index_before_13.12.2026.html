@@ -1,0 +1,1195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kaadu Conservation Trust — Protecting the Forests That Protect Us</title>
+<meta name="description" content="Kaadu Conservation Trust — a science-led conservation organization dedicated to protecting the forests, freshwater ecosystems, and biodiversity of the Western Ghats.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --green-deep:#2D6A2D; --green-mid:#5A9A5A; --green-light:#EAF4EA;
+    --green-dark:#1B4A1B; --text-dark:#222222; --text-grey:#666666;
+    --white:#FFFFFF; --border:#D4E8D4;
+    --font-head:'Lora',Georgia,serif; --font-body:'Inter',system-ui,sans-serif;
+    --radius:8px; --radius-lg:16px;
+    --shadow:0 2px 16px rgba(45,106,45,0.08);
+    --shadow-card:0 4px 24px rgba(45,106,45,0.12);
+    --nav-h:68px;
+  }
+  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:var(--font-body);font-size:17px;line-height:1.65;color:var(--text-dark);background:var(--white)}
+  img{max-width:100%;display:block}
+  a{color:inherit;text-decoration:none}
+  ul{list-style:none}
+  .container{max-width:1140px;margin:0 auto;padding:0 24px}
+  .section-pad{padding:80px 0}
+  .section-pad-sm{padding:48px 0}
+  .tint-bg{background:var(--green-light)}
+  .dark-bg{background:var(--green-deep);color:var(--white)}
+  .text-center{text-align:center}
+  h1,h2,h3,h4{font-family:var(--font-head);font-weight:700;line-height:1.2}
+  h1{font-size:clamp(2rem,5vw,3.2rem)}
+  h2{font-size:clamp(1.6rem,3.5vw,2.4rem);color:var(--green-deep)}
+  h3{font-size:1.2rem;color:var(--green-deep)}
+  p{margin-bottom:1rem;color:var(--text-dark)}
+  .eyebrow{font-family:var(--font-body);font-size:0.75rem;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;color:var(--green-mid);margin-bottom:12px;display:block}
+  .section-intro{font-size:1.05rem;color:var(--text-grey);max-width:720px}
+  .btn{display:inline-flex;align-items:center;gap:8px;padding:12px 24px;border-radius:var(--radius);font-family:var(--font-body);font-size:0.95rem;font-weight:600;cursor:pointer;border:2px solid transparent;transition:all 0.2s;text-decoration:none}
+  .btn-primary{background:var(--green-deep);color:var(--white);border-color:var(--green-deep)}
+  .btn-primary:hover{background:var(--green-dark)}
+  .btn-outline{background:transparent;color:var(--white);border-color:var(--white)}
+  .btn-outline:hover{background:var(--white);color:var(--green-deep)}
+  .btn-donate{background:var(--white);color:var(--green-deep);border-color:var(--white);font-weight:700}
+  .btn-donate:hover{background:var(--green-light)}
+  .btn-ghost{background:transparent;color:var(--green-deep);border-color:var(--green-deep)}
+  .btn-ghost:hover{background:var(--green-deep);color:var(--white)}
+
+  /* HEADER */
+  #site-header{position:fixed;top:0;left:0;right:0;z-index:100;background:var(--white);border-bottom:1px solid var(--border);height:var(--nav-h);display:flex;align-items:center;box-shadow:0 1px 12px rgba(0,0,0,0.06)}
+  #site-header .container{display:flex;align-items:center;justify-content:space-between;width:100%}
+  .logo{display:flex;align-items:center;gap:10px;cursor:pointer}
+  .logo-mark{width:40px;height:40px;border-radius:50%;background:var(--green-deep);display:flex;align-items:center;justify-content:center;font-family:var(--font-head);font-size:1.1rem;font-weight:700;color:var(--white);flex-shrink:0}
+  .logo-text{font-family:var(--font-head);font-size:0.95rem;font-weight:700;color:var(--green-deep);line-height:1.2}
+  .logo-text span{display:block;font-size:0.68rem;font-weight:400;font-family:var(--font-body);color:var(--text-grey)}
+  nav ul{display:flex;align-items:center;gap:2px}
+  nav ul li a{padding:7px 11px;border-radius:var(--radius);font-size:0.85rem;font-weight:500;color:var(--text-dark);transition:all 0.15s;display:block}
+  nav ul li a:hover,
+  nav ul li a.active{background:var(--green-light);color:var(--green-deep)}
+  nav ul li a.active{font-weight:600;box-shadow:inset 0 -2px 0 var(--green-deep)}
+  .nav-donate{background:var(--green-deep)!important;color:var(--white)!important;padding:7px 16px!important;border-radius:var(--radius)!important}
+  .nav-donate:hover{background:var(--green-dark)!important}
+  .nav-donate.active{background:var(--green-dark)!important;box-shadow:0 0 0 2px var(--green-light),0 0 0 4px var(--green-deep)!important}
+  .hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:8px}
+  .hamburger span{width:24px;height:2px;background:var(--green-deep);border-radius:2px}
+
+  /* HERO */
+  #hero{margin-top:var(--nav-h);min-height:88vh;background:linear-gradient(135deg,#1B4A1B 0%,#2D6A2D 45%,#3D7A3D 75%,#4A8A4A 100%);display:flex;align-items:center;position:relative;overflow:hidden}
+  #hero::after{content:'';position:absolute;right:-80px;top:50%;transform:translateY(-50%);width:560px;height:560px;background:radial-gradient(ellipse,rgba(90,154,90,0.22) 0%,transparent 70%);border-radius:50%;pointer-events:none;z-index:1}
+  .hero-slider{position:absolute;inset:0;z-index:0;overflow:hidden}
+  .hero-slides{display:flex;width:100%;height:100%;transition:transform 0.85s cubic-bezier(0.25,0.8,0.25,1)}
+  .hero-slide{flex:0 0 100%;width:100%;height:100%;background-size:cover;background-position:center;position:relative}
+  .hero-slide::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(27,74,27,0.86) 0%,rgba(45,106,45,0.74) 55%,rgba(27,74,27,0.62) 100%)}
+  .hero-slider-controls{position:absolute;bottom:24px;right:24px;z-index:2;display:flex;align-items:center;gap:12px}
+  .hero-dots{display:flex;gap:8px}
+  .hero-dot{width:10px;height:10px;border-radius:50%;border:1.5px solid var(--white);background:transparent;cursor:pointer;padding:0;transition:all 0.25s}
+  .hero-dot.active{background:var(--white);width:26px;border-radius:10px}
+  .hero-arrow{width:34px;height:34px;border-radius:50%;border:1px solid rgba(255,255,255,0.5);background:rgba(27,74,27,0.45);color:var(--white);cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:0.95rem;transition:all 0.2s}
+  .hero-arrow:hover{background:var(--white);color:var(--green-deep)}
+  .hero-content{position:relative;z-index:2;max-width:720px}
+  .hero-content .eyebrow{color:var(--green-light);opacity:0.85}
+  .hero-content h1{color:var(--white);margin-bottom:20px;font-style:italic}
+  .hero-content h1 em{font-style:normal;color:#A8D5A8}
+  .hero-content p{color:rgba(255,255,255,0.88);font-size:1.1rem;margin-bottom:36px;max-width:620px}
+  .hero-btns{display:flex;flex-wrap:wrap;gap:12px}
+  .hero-photo-note{margin-top:40px;padding:11px 16px;background:rgba(255,255,255,0.1);border-radius:var(--radius);border-left:3px solid rgba(255,255,255,0.35);font-size:0.8rem;color:rgba(255,255,255,0.65)}
+
+  /* MISSION */
+  .mission-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:32px;margin-top:48px}
+  .mission-card{text-align:center;padding:36px 24px}
+  .mission-icon{width:64px;height:64px;margin:0 auto 20px;background:var(--green-light);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.8rem;overflow:hidden}
+  .mission-icon img{width:100%;height:100%;object-fit:cover;display:block}
+  .mission-card h3{margin-bottom:12px}
+  .mission-card p{color:var(--text-grey);font-size:0.95rem;margin:0}
+
+  /* ABOUT STRIP */
+  .about-strip{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center}
+  .img-placeholder{aspect-ratio:4/3;border-radius:var(--radius-lg);background:linear-gradient(135deg,var(--green-light) 0%,#C8E6C8 100%);display:flex;align-items:center;justify-content:center;color:var(--green-mid);font-size:0.85rem;font-weight:500;border:2px dashed var(--green-mid);flex-direction:column;gap:8px;text-align:center;padding:24px;overflow:hidden}
+  .img-placeholder img{width:100%;height:100%;object-fit:cover;display:block;border-radius:calc(var(--radius-lg) - 4px)}
+  .img-placeholder .img-icon{font-size:2.5rem}
+
+  /* CARDS — 4 col for projects grid */
+  .cards-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;margin-top:48px}
+  .cards-grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:40px}
+  .card{background:var(--white);border-radius:var(--radius-lg);box-shadow:var(--shadow-card);overflow:hidden;transition:transform 0.2s,box-shadow 0.2s}
+  .card:hover{transform:translateY(-4px);box-shadow:0 8px 32px rgba(45,106,45,0.16)}
+  .card-image{aspect-ratio:16/9;background:linear-gradient(135deg,var(--green-light) 0%,#B8D8B8 100%);display:flex;align-items:center;justify-content:center;color:var(--green-mid);font-size:0.78rem;font-weight:500;flex-direction:column;gap:6px;overflow:hidden}
+  .card-image img{width:100%;height:100%;object-fit:cover;display:block}
+  .card-image .img-icon{font-size:1.8rem}
+  .card-body{padding:20px}
+  .card-body h3{margin-bottom:8px;font-size:1rem}
+  .card-body p{font-size:0.88rem;color:var(--text-grey);margin-bottom:14px}
+  .card-link{font-size:0.85rem;font-weight:600;color:var(--green-deep);display:inline-flex;align-items:center;gap:4px}
+  .card-link:hover{color:var(--green-mid)}
+
+  /* GET INVOLVED BAND */
+  .involve-band{padding:64px 0}
+  .involve-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;margin-top:40px}
+  .involve-item{padding:40px 32px;text-align:center;border-right:1px solid rgba(255,255,255,0.15)}
+  .involve-item:last-child{border-right:none}
+  .involve-item h3{color:var(--white);margin-bottom:8px}
+  .involve-item p{color:rgba(255,255,255,0.75);font-size:0.92rem;margin-bottom:20px}
+  .involve-banner-contact{margin-top:32px;padding-top:24px;border-top:1px solid rgba(255,255,255,0.18);text-align:center;font-size:0.92rem;color:rgba(255,255,255,0.88)}
+  .involve-banner-contact a{color:var(--white);text-decoration:underline;text-underline-offset:3px;margin:0 8px}
+  .involve-page-contact{margin-top:40px;padding-top:24px;border-top:1px solid var(--border);text-align:center;font-size:0.92rem;color:var(--text-grey)}
+  .involve-page-contact a{color:var(--green-deep);font-weight:600;text-decoration:underline;text-underline-offset:3px;margin:0 8px}
+
+  /* NEWS CARDS */
+  .news-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:40px}
+  .news-card{padding:28px;border:1px solid var(--border);border-radius:var(--radius);background:var(--white)}
+  .news-card .news-date{font-size:0.78rem;color:var(--text-grey);margin-bottom:8px}
+  .news-card h4{font-family:var(--font-head);font-size:1.05rem;margin-bottom:10px;color:var(--text-dark)}
+  .news-card p{font-size:0.88rem;color:var(--text-grey);margin-bottom:14px}
+
+  /* PAGE HERO */
+  .page-hero{margin-top:var(--nav-h);padding:80px 0;background:linear-gradient(135deg,var(--green-dark) 0%,var(--green-deep) 100%);color:var(--white);text-align:center}
+  .page-hero h1{color:var(--white);margin-bottom:12px}
+  .page-hero p{color:rgba(255,255,255,0.82);font-size:1.08rem;max-width:620px;margin:0 auto}
+  .page-hero .eyebrow{color:var(--green-light);opacity:0.8}
+
+  /* TEAM */
+  .team-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:48px}
+  .team-card{background:var(--white);border-radius:var(--radius-lg);overflow:hidden;box-shadow:var(--shadow)}
+  .team-photo{aspect-ratio:1;background:linear-gradient(135deg,#C8D8C8 0%,#A8C4A8 100%);display:flex;align-items:center;justify-content:center;font-size:0.8rem;color:var(--text-grey);flex-direction:column;gap:6px;overflow:hidden}
+  .team-photo img{width:100%;height:100%;object-fit:cover;display:block}
+  .team-body{padding:20px}
+  .team-body h3{margin-bottom:4px;font-size:1.05rem}
+  .team-role{font-size:0.82rem;color:var(--green-mid);font-weight:600;margin-bottom:8px}
+  .team-tags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+  .tag{background:var(--green-light);color:var(--green-deep);font-size:0.72rem;font-weight:600;padding:3px 10px;border-radius:100px}
+  .team-body p{font-size:0.86rem;color:var(--text-grey);margin:0}
+
+  /* PILLARS */
+  .pillars-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:24px;margin-top:48px}
+  .pillar{padding:32px;border:1px solid var(--border);border-radius:var(--radius-lg);background:var(--white)}
+  .pillar-num{font-size:0.75rem;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:var(--green-mid);margin-bottom:12px;display:block}
+  .pillar h3{margin-bottom:12px}
+  .pillar p{font-size:0.92rem;color:var(--text-grey);margin:0}
+
+  /* VISION MISSION */
+  .vm-grid{display:grid;grid-template-columns:1fr 1fr;gap:32px;margin-top:48px}
+  .vm-box{padding:40px;border-radius:var(--radius-lg)}
+  .vm-box.vision{background:var(--green-deep);color:var(--white)}
+  .vm-box.mission{background:var(--green-light)}
+  .vm-box h3{font-size:0.85rem;letter-spacing:0.1em;text-transform:uppercase;margin-bottom:16px;opacity:0.7}
+  .vm-box p{font-family:var(--font-head);font-size:1.12rem;line-height:1.65;margin:0}
+  .vm-box.vision p{color:var(--white)}
+  .vm-box.mission p{color:var(--green-dark)}
+
+  /* PROJECTS */
+  .filter-tabs{display:flex;flex-wrap:wrap;gap:8px;margin:28px 0}
+  .filter-tab{padding:7px 18px;border-radius:100px;font-size:0.85rem;font-weight:600;border:2px solid var(--border);color:var(--text-grey);cursor:pointer;transition:all 0.15s;background:var(--white)}
+  .filter-tab.active,.filter-tab:hover{border-color:var(--green-deep);color:var(--green-deep);background:var(--green-light)}
+  .project-block{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start;margin-bottom:64px;padding-bottom:64px;border-bottom:1px solid var(--border)}
+  .project-block:last-child{border-bottom:none;margin-bottom:0;padding-bottom:0}
+  .project-block.reverse{direction:rtl}
+  .project-block.reverse>*{direction:ltr}
+  .project-visual{aspect-ratio:4/3;border-radius:var(--radius-lg);background:linear-gradient(135deg,var(--green-light) 0%,#B8D8B8 100%);display:flex;align-items:center;justify-content:center;color:var(--green-mid);font-size:0.85rem;font-weight:500;flex-direction:column;gap:8px;text-align:center;padding:24px;border:2px dashed var(--green-mid);overflow:hidden}
+  .project-visual img{width:100%;height:100%;object-fit:cover;display:block;border-radius:calc(var(--radius-lg) - 4px)}
+  .project-visual .img-icon{font-size:2.5rem}
+  .project-text h2{margin-bottom:16px;font-size:1.8rem}
+  .project-text p{color:var(--text-grey);margin-bottom:14px;font-size:0.95rem}
+  .bulleted{list-style:none;margin-bottom:24px}
+  .bulleted li{padding:5px 0 5px 20px;position:relative;color:var(--text-grey);font-size:0.92rem}
+  .bulleted li::before{content:'→';position:absolute;left:0;color:var(--green-mid);font-weight:700}
+
+  /* PUB LIST */
+  .pub-list{margin-top:32px}
+  .pub-entry{padding:22px;border:1px solid var(--border);border-radius:var(--radius);margin-bottom:10px;background:var(--white);display:flex;align-items:flex-start;gap:24px}
+  .pub-year{font-size:0.82rem;font-weight:700;color:var(--green-mid);white-space:nowrap;min-width:48px}
+  .pub-info h4{font-family:var(--font-head);margin-bottom:4px}
+  .pub-info .pub-meta{font-size:0.82rem;color:var(--text-grey)}
+  .pub-info a{font-size:0.82rem;color:var(--green-deep);font-weight:600}
+
+  /* GET INVOLVED */
+  .involve-blocks{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:48px}
+  .involve-card{border:1px solid var(--border);border-radius:var(--radius-lg);padding:36px;background:var(--white)}
+  .involve-card .involve-icon{font-size:2.2rem;margin-bottom:20px;width:64px;height:64px;border-radius:12px;overflow:hidden;display:flex;align-items:center;justify-content:center;background:var(--green-light)}
+  .involve-card .involve-icon img{width:100%;height:100%;object-fit:cover;display:block}
+  .involve-card h3{margin-bottom:12px}
+  .involve-card p{font-size:0.92rem;color:var(--text-grey);margin-bottom:16px}
+  .check-list{list-style:none;margin-bottom:20px}
+  .check-list li{font-size:0.88rem;color:var(--text-grey);padding:4px 0 4px 22px;position:relative}
+  .check-list li::before{content:'✓';position:absolute;left:0;color:var(--green-mid);font-weight:700}
+
+  /* DONATE */
+  .donate-tiers{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:48px}
+  .tier-card{border:2px solid var(--border);border-radius:var(--radius-lg);padding:36px;background:var(--white);text-align:center;transition:all 0.2s}
+  .tier-card:hover,.tier-card.featured{border-color:var(--green-deep);box-shadow:var(--shadow-card)}
+  .tier-card.featured{background:var(--green-deep);color:var(--white)}
+  .tier-card.featured h3{color:var(--white)}
+  .tier-badge{display:inline-block;background:var(--green-light);color:var(--green-deep);font-size:0.72rem;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;padding:4px 12px;border-radius:100px;margin-bottom:16px}
+  .tier-card.featured .tier-badge{background:rgba(255,255,255,0.2);color:var(--white)}
+  .tier-card h3{font-size:1.15rem;margin-bottom:16px}
+  .tier-card p{font-size:0.92rem;color:var(--text-grey);margin-bottom:28px}
+  .tier-card.featured p{color:rgba(255,255,255,0.8)}
+  .impact-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin-top:48px}
+  .impact-item{text-align:center;padding:28px 16px}
+  .impact-icon{font-size:2rem;margin:0 auto 12px;width:64px;height:64px;border-radius:50%;overflow:hidden;display:flex;align-items:center;justify-content:center;background:var(--white)}
+  .impact-icon img{width:100%;height:100%;object-fit:cover;display:block}
+  .impact-item h4{color:var(--green-deep);margin-bottom:8px;font-size:1rem}
+  .impact-item p{font-size:0.88rem;color:var(--text-grey);margin:0}
+
+  /* CONTACT */
+  .contact-grid{display:grid;grid-template-columns:3fr 2fr;gap:56px;margin-top:48px}
+  .form-group{margin-bottom:18px}
+  .form-group label{display:block;font-size:0.88rem;font-weight:600;margin-bottom:7px;color:var(--text-dark)}
+  .form-group input,.form-group select,.form-group textarea{width:100%;padding:11px 15px;border:1.5px solid var(--border);border-radius:var(--radius);font-family:var(--font-body);font-size:0.95rem;color:var(--text-dark);background:var(--white);outline:none;transition:border-color 0.15s;appearance:none}
+  .form-group input:focus,.form-group select:focus,.form-group textarea:focus{border-color:var(--green-deep);box-shadow:0 0 0 3px rgba(45,106,45,0.1)}
+  .form-group textarea{resize:vertical;min-height:130px}
+  .contact-info{padding:36px;background:var(--green-light);border-radius:var(--radius-lg)}
+  .contact-info h3{margin-bottom:24px}
+  .contact-row{display:flex;gap:14px;margin-bottom:20px;align-items:flex-start}
+  .contact-row .ci-icon{font-size:1.3rem;margin-top:2px;flex-shrink:0}
+  .contact-row strong{display:block;font-size:0.85rem;color:var(--green-deep);margin-bottom:2px}
+  .contact-row span{font-size:0.88rem;color:var(--text-grey)}
+  .social-row{display:flex;gap:10px;margin-top:24px}
+  .social-btn{width:42px;height:42px;border-radius:50%;background:var(--green-deep);color:var(--white);display:flex;align-items:center;justify-content:center;font-size:0.85rem;transition:background 0.15s;font-weight:700}
+  .social-btn:hover{background:var(--green-dark)}
+
+  /* NEWSLETTER */
+  .newsletter{padding:64px 0;background:var(--green-deep);color:var(--white);text-align:center}
+  .newsletter h2{color:var(--white);margin-bottom:12px}
+  .newsletter p{color:rgba(255,255,255,0.8);margin-bottom:32px}
+  .newsletter-form{display:flex;gap:12px;max-width:480px;margin:0 auto}
+  .newsletter-form input{flex:1;padding:12px 16px;border-radius:var(--radius);border:none;font-family:var(--font-body);font-size:0.95rem;outline:none}
+
+  /* NEWS/EVENTS TABS */
+  .tab-row{display:flex;gap:8px;margin:32px 0}
+  .tab-btn{padding:10px 24px;border-radius:100px;font-size:0.9rem;font-weight:600;border:2px solid var(--border);color:var(--text-grey);cursor:pointer;background:var(--white);transition:all 0.15s}
+  .tab-btn.active,.tab-btn:hover{background:var(--green-deep);color:var(--white);border-color:var(--green-deep)}
+
+  /* FOOTER */
+  footer{background:var(--green-dark);color:var(--white);padding:56px 0 28px}
+  .footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:40px;margin-bottom:48px}
+  .footer-brand p{color:rgba(255,255,255,0.6);font-size:0.9rem;margin-top:16px;margin-bottom:20px}
+  .footer-col h5{font-size:0.78rem;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:rgba(255,255,255,0.45);margin-bottom:16px}
+  .footer-col ul li{margin-bottom:10px}
+  .footer-col ul li a{font-size:0.88rem;color:rgba(255,255,255,0.7);transition:color 0.15s}
+  .footer-col ul li a:hover{color:var(--white)}
+  .footer-bottom{border-top:1px solid rgba(255,255,255,0.1);padding-top:24px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
+  .footer-bottom p{font-size:0.8rem;color:rgba(255,255,255,0.45);margin:0}
+  .footer-bottom-links{display:flex;gap:20px}
+  .footer-bottom-links a{font-size:0.8rem;color:rgba(255,255,255,0.45)}
+  .footer-bottom-links a:hover{color:var(--white)}
+
+  /* DEV NOTE */
+  .dev-note{background:#FFF8E8;border:1.5px dashed #E8A800;border-radius:var(--radius);padding:14px 18px;margin:20px 0;font-size:0.83rem;color:#7A5500;display:flex;gap:10px}
+  .dev-note-icon{font-size:1.05rem;flex-shrink:0}
+  .divider{height:1px;background:var(--border)}
+  .page{display:none}
+  .page.active{display:block}
+
+  /* RESPONSIVE */
+  @media(max-width:1000px){.cards-grid{grid-template-columns:repeat(2,1fr)}}
+  @media(max-width:900px){
+    nav ul{display:none}
+    .hamburger{display:flex}
+    .mission-grid,.cards-grid,.cards-grid-3,.news-cards,.involve-blocks,
+    .donate-tiers,.impact-grid,.team-grid,.pillars-grid,.vm-grid,
+    .involve-grid,.footer-grid{grid-template-columns:1fr}
+    .about-strip,.project-block,.contact-grid{grid-template-columns:1fr;gap:32px}
+    .project-block.reverse{direction:ltr}
+    .involve-item{border-right:none;border-bottom:1px solid rgba(255,255,255,0.12)}
+    .involve-item:last-child{border-bottom:none}
+    .newsletter-form{flex-direction:column}
+    .footer-bottom{flex-direction:column;text-align:center}
+    .footer-bottom-links{justify-content:center}
+  }
+  @media(max-width:600px){
+    .hero-btns{flex-direction:column;align-items:flex-start}
+    .filter-tabs,.tab-row{gap:6px}
+    .hero-slider-controls{bottom:14px;right:14px}
+  }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header id="site-header">
+  <div class="container">
+    <div class="logo" onclick="showPage('home')">
+      <div class="logo-mark">K</div>
+      <div class="logo-text">Kaadu Conservation Trust<span>Western Ghats Field Science</span></div>
+    </div>
+    <nav>
+      <ul>
+        <li><a href="#" class="active" data-page="home" onclick="showPage('home')">Home</a></li>
+        <li><a href="#" data-page="about" onclick="showPage('about')">About</a></li>
+        <li><a href="#" data-page="projects" onclick="showPage('projects')">Projects</a></li>
+        <li><a href="#" data-page="get-involved" onclick="showPage('get-involved')">Get Involved</a></li>
+        <li><a href="#" data-page="news" onclick="showPage('news')">News &amp; Events</a></li>
+        <li><a href="#" data-page="contact" onclick="showPage('contact')">Contact</a></li>
+        <!-- <li><a href="#" class="nav-donate" data-page="donate" onclick="showPage('donate')">Donate Now</a></li> -->
+      </ul>
+    </nav>
+    <div class="hamburger" onclick="toggleMobileMenu()"><span></span><span></span><span></span></div>
+  </div>
+</header>
+
+
+<!-- PAGE: HOME -->
+<div id="page-home" class="page active">
+
+  <section id="hero">
+    <div class="hero-slider" aria-hidden="true">
+      <div class="hero-slides" id="hero-slides">
+        <div class="hero-slide" style="background-image:url('img/hero/DSC_0022.JPG')"></div>
+        <div class="hero-slide" style="background-image:url('img/hero/DSC_0024.JPG')"></div>
+        <div class="hero-slide" style="background-image:url('img/hero/DSC_0025.JPG')"></div>
+        <div class="hero-slide" style="background-image:url('img/hero/DSC_0026.JPG')"></div>
+        <div class="hero-slide" style="background-image:url('img/hero/DSC_0233 (2).JPG')"></div>
+        <div class="hero-slide" style="background-image:url('img/hero/DSC_0231.JPG')"></div>
+        <div class="hero-slide" style="background-image:url('img/hero/DSC_0234 (2).JPG')"></div>
+        <div class="hero-slide" style="background-image:url('img/hero/DSC_0230.JPG.JPG')"></div>
+        <div class="hero-slide" style="background-image:url('img/hero/DSC_0077.JPG')"></div>
+        <div class="hero-slide" style="background-image:url('img/hero/DSC_0240.JPG')"></div>
+        <div class="hero-slide" style="background-image:url('img/hero/DSC_0243.JPG')"></div>
+        <div class="hero-slide" style="background-image:url('img/hero/DSC_0256.JPG')"></div>
+        <div class="hero-slide" style="background-image:url('img/hero/DSC_0412.JPG')"></div>
+        <div class="hero-slide" style="background-image:url('img/hero/DSC_0425.JPG')"></div>
+        <div class="hero-slide" style="background-image:url('img/hero/DSC_0440.JPG')"></div>
+        <div class="hero-slide" style="background-image:url('img/hero/DSC04851.jpg')"></div>
+        <div class="hero-slide" style="background-image:url('img/hero/DSCN0901.JPG')"></div>
+        <div class="hero-slide" style="background-image:url('img/hero/DSCN1599.JPG')"></div>
+        <div class="hero-slide" style="background-image:url('img/hero/DSCN1605.JPG')"></div>
+      </div>
+    </div>
+    <div class="hero-slider-controls">
+      <button type="button" class="hero-arrow" onclick="moveHeroSlide(-1)" aria-label="Previous slide">&#10094;</button>
+      <div class="hero-dots" id="hero-dots"></div>
+      <button type="button" class="hero-arrow" onclick="moveHeroSlide(1)" aria-label="Next slide">&#10095;</button>
+    </div>
+    <div class="container">
+      <div class="hero-content">
+        <span class="eyebrow">Kaadu Conservation Trust</span>
+        <h1>Protecting the Forests That <em>Protect Us</em></h1>
+        <p>A science-led conservation organization dedicated to protecting the forests, freshwater ecosystems, and biodiversity of the Western Ghats. Through research, restoration, and community partnerships, we work to ensure these living landscapes continue to sustain life for generations to come.</p>
+        <div class="hero-btns">
+          <a href="#" class="btn btn-outline" onclick="showPage('projects')">Explore Our Work</a>
+          <!-- <a href="#" class="btn btn-donate" onclick="showPage('donate')">Donate Now</a> -->
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-pad">
+    <div class="container">
+      <div class="text-center">
+        <span class="eyebrow">What We Do</span>
+        <h2>Three Pillars of Conservation</h2>
+      </div>
+      <div class="mission-grid">
+        <div class="mission-card">
+          <div class="mission-icon">🌿</div>
+          <h3>Habitat Restoration</h3>
+          <p>We restore critical ecosystems — from Myristica swamps to sacred groves — using science-driven, community-led approaches.</p>
+        </div>
+        <div class="mission-card">
+          <div class="mission-icon">🤝</div>
+          <h3>Community Partnership</h3>
+          <p>We believe conservation works only when local communities are partners, not bystanders. Outreach and education are central to everything we do.</p>
+        </div>
+        <div class="mission-card">
+          <div class="mission-icon">🔬</div>
+          <h3>Field Research</h3>
+          <p>Decades of field data guide our decisions — population genetics, behavioral ecology, habitat assessments and more.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <section class="section-pad">
+    <div class="container">
+      <div class="about-strip">
+        <div>
+          <span class="eyebrow">About KCT</span>
+          <h2>Science Meets Community</h2>
+          <p>Kaadu Conservation Trust brings together scientists, researchers and naturalists to protect and safeguard the last remaining natural habitats across private, public and protected lands.</p>
+          <p>Years of field research revealed a critical gap — a missing <strong>skyway</strong> between the scientific community and the people who live closest to nature. KCT bridges that gap.</p>
+          <a href="#" class="btn btn-ghost" onclick="showPage('about')" style="margin-top:8px">Learn More About Us →</a>
+        </div>
+        <div class="img-placeholder">
+          <img src="img/01Amphibians_Western_Ghats/01Amphibians_Western_Ghats.jpeg" alt="KCT team in the field">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8 Project Cards -->
+  <section class="section-pad tint-bg">
+    <div class="container">
+      <span class="eyebrow">Our Work</span>
+      <h2>Our Projects</h2>
+      <div class="cards-grid">
+        <div class="card">
+          <div class="card-image"><img src="img/03Myristica_swamp/03Myristica_swamp.jpeg" alt="Myristica Swamp Restoration"></div>
+          <div class="card-body"><h3>Myristica Swamp Restoration</h3><p>Restoring one of the world's rarest freshwater swamp ecosystems through careful intervention and community collaboration.</p><a href="#" class="card-link" onclick="showPage('projects')">Read More →</a></div>
+        </div>
+        <div class="card">
+          <div class="card-image"><img src="img/05Sacred_Groove/05Sacred_Groove.jpeg" alt="Sacred Grove Revival"></div>
+          <div class="card-body"><h3>Sacred Grove Revival</h3><p>Identifying, protecting and enriching floral diversity in traditional sacred groves across the landscape.</p><a href="#" class="card-link" onclick="showPage('projects')">Read More →</a></div>
+        </div>
+        <div class="card">
+          <div class="card-image"><img src="img/04Sustainable_Beekeeping/04Sustainable_Beekeeping.JPG" alt="Sustainable Beekeeping & Livelihoods"></div>
+          <div class="card-body"><h3>Sustainable Beekeeping &amp; Livelihoods</h3><p>Supporting rural communities through sustainable beekeeping that strengthens livelihoods while promoting pollination and forest conservation.</p><a href="#" class="card-link" onclick="showPage('projects')">Read More →</a></div>
+        </div>
+        <div class="card">
+          <div class="card-image"><img src="img/06Urban_Forestry/06Urban_Forestry.jpeg" alt="Urban Forestry"></div>
+          <div class="card-body"><h3>Urban Forestry</h3><p>Creating greener, more resilient cities by increasing native tree cover, improving urban biodiversity, and reconnecting people with nature.</p><a href="#" class="card-link" onclick="showPage('projects')">Read More →</a></div>
+        </div>
+        <div class="card">
+          <div class="card-image"><span class="img-icon">🌱</span><small>Afforestation photo</small></div>
+          <div class="card-body"><h3>Native Afforestation &amp; Ecological Restoration</h3><p>Working with farmers, institutions, and communities to restore degraded landscapes using diverse native tree species.</p><a href="#" class="card-link" onclick="showPage('projects')">Read More →</a></div>
+        </div>
+        <div class="card">
+          <div class="card-image"><img src="img/01Amphibians_Western_Ghats/01Amphibians_Western_Ghats.jpeg" alt="Amphibian Research & Conservation"></div>
+          <div class="card-body"><h3>Amphibian Research &amp; Conservation</h3><p>Advancing scientific research and long-term monitoring to understand and conserve the rich amphibian diversity of the Western Ghats.</p><a href="#" class="card-link" onclick="showPage('projects')">Read More →</a></div>
+        </div>
+        <div class="card">
+          <div class="card-image"><img src="img/02Education_ outreach/02Education_ outreach.jpeg" alt="Conservation Education & Awareness"></div>
+          <div class="card-body"><h3>Conservation Education &amp; Awareness</h3><p>Inspiring environmental stewardship through immersive nature education, citizen engagement, workshops, and outreach for all age groups.</p><a href="#" class="card-link" onclick="showPage('projects')">Read More →</a></div>
+        </div>
+        <div class="card">
+          <div class="card-image"><span class="img-icon">🔭</span><small>Biodiversity survey photo</small></div>
+          <div class="card-body"><h3>Biodiversity Research &amp; Monitoring</h3><p>Generating scientific knowledge through field surveys, ecological monitoring, and species documentation to guide conservation action.</p><a href="#" class="card-link" onclick="showPage('projects')">Read More →</a></div>
+        </div>
+      </div>
+      <div style="text-align:center;margin-top:40px">
+        <a href="#" class="btn btn-primary" onclick="showPage('projects')">View All Projects</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="dark-bg involve-band">
+    <div class="container">
+      <div class="text-center">
+        <span class="eyebrow" style="color:var(--green-light);opacity:0.8">Join the Work</span>
+        <h2 style="color:var(--white)">Get Involved</h2>
+      </div>
+      <div class="involve-grid">
+        <div class="involve-item"><h3>Volunteer with Us</h3><p>Give 15 days to nature. Come back changed.</p><a href="#" class="btn btn-outline" onclick="showPage('get-involved')">Sign Up</a></div>
+        <div class="involve-item"><h3>Apply for an Internship</h3><p>Field-based work alongside KCT researchers.</p><a href="#" class="btn btn-outline" onclick="showPage('get-involved')">Apply Now</a></div>
+        <div class="involve-item"><h3>Support Our Work</h3><p>Every rupee goes directly to conservation.</p><!-- <a href="#" class="btn btn-donate" onclick="showPage('donate')">Donate Now</a> --></div>
+      </div>
+      <div class="involve-banner-contact">
+        Reach our team: <a href="mailto:contact@kaaduconservation.org">contact@kaaduconservation.org</a> · <a href="tel:+916362112753">+91 6362112753</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-pad">
+    <div class="container">
+      <span class="eyebrow">Latest</span>
+      <h2>News &amp; Events</h2>
+      <p class="section-intro">Stories, milestones, and events from our conservation journey.</p>
+      <div class="news-cards">
+        <div class="news-card"><div class="card-image" style="margin-bottom:14px;border-radius:var(--radius)"><img src="img/03Myristica_swamp/03Myristica_swamp.jpeg" alt="News / Event Title Goes Here"></div><p class="news-date">📷 Pull dynamically from /news-events</p><h4>News / Event Title Goes Here</h4><p>Brief excerpt about this update, field expedition, or upcoming event.</p><a href="#" class="card-link" onclick="showPage('news')">Read More →</a></div>
+        <div class="news-card"><div class="card-image" style="margin-bottom:14px;border-radius:var(--radius)"><img src="img/05Sacred_Groove/05Sacred_Groove.jpeg" alt="News / Event Title Goes Here"></div><p class="news-date">📷 Pull dynamically from /news-events</p><h4>News / Event Title Goes Here</h4><p>Brief excerpt about this update, field expedition, or upcoming event.</p><a href="#" class="card-link" onclick="showPage('news')">Read More →</a></div>
+        <div class="news-card"><div class="card-image" style="margin-bottom:14px;border-radius:var(--radius)"><img src="img/01Amphibians_Western_Ghats/01Amphibians_Western_Ghats.jpeg" alt="News / Event Title Goes Here"></div><p class="news-date">📷 Pull dynamically from /news-events</p><h4>News / Event Title Goes Here</h4><p>Brief excerpt about this update, field expedition, or upcoming event.</p><a href="#" class="card-link" onclick="showPage('news')">Read More →</a></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="newsletter">
+    <div class="container">
+      <h2>Stay Connected</h2>
+      <p>Project updates, species highlights and stories from the field — delivered to your inbox.</p>
+      <div class="newsletter-form">
+        <input type="email" placeholder="Your email address">
+        <button class="btn btn-donate">Subscribe</button>
+      </div>
+    </div>
+  </section>
+
+</div><!-- /page-home -->
+
+
+<!-- PAGE: ABOUT -->
+<div id="page-about" class="page">
+  <div class="page-hero">
+    <span class="eyebrow">Who We Are</span>
+    <h1>About Kaadu Conservation Trust</h1>
+    <p>Born in the field. Rooted in community.</p>
+  </div>
+
+  <section class="section-pad">
+    <div class="container">
+      <div class="about-strip">
+        <div>
+          <span class="eyebrow">Our Story</span>
+          <h2>Why KCT Exists</h2>
+          <p>Kaadu Conservation Trust was founded by a team of scientists, researchers and naturalists who spent years working across the forests, swamps and farmlands of the Western Ghats. What they discovered — beyond the data and field notes — was a profound disconnect.</p>
+          <p>Scientific knowledge about biodiversity and habitat health was rarely reaching the communities who depended on these ecosystems most. And those communities held generations of traditional ecological knowledge that rarely found its way into conservation science.</p>
+          <p>KCT was created to build that bridge — what we call the <strong>skyway</strong> between scientific communities and local communities. Our work is grounded in the conviction that lasting conservation is only possible when people who live with nature are active partners in protecting it.</p>
+        </div>
+        <div class="img-placeholder"><img src="img/03Myristica_swamp/03Myristica_swamp.jpeg" alt="Forest / field team photo"></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <section class="section-pad tint-bg">
+    <div class="container">
+      <div class="text-center"><span class="eyebrow">How We Work</span><h2>Our Approach</h2></div>
+      <div class="pillars-grid">
+        <div class="pillar"><span class="pillar-num">Pillar 01</span><h3>Field Research First</h3><p>Every KCT project begins with rigorous data collection: published papers, historic floral diversity records, current study findings and deep conversations with community elders who carry irreplaceable landscape memory.</p></div>
+        <div class="pillar"><span class="pillar-num">Pillar 02</span><h3>Habitat Restoration</h3><p>Some degraded habitats can recover through careful monitoring alone; others — like Myristica swamps — need active human intervention. We tailor our approach to each site.</p></div>
+        <div class="pillar"><span class="pillar-num">Pillar 03</span><h3>Community Outreach</h3><p>We run timely outreach programs to help local communities understand the long-term value of restoration and biodiversity — and to ensure they are co-authors of the solutions.</p></div>
+        <div class="pillar"><span class="pillar-num">Pillar 04</span><h3>Policy Collaboration</h3><p>We work alongside forest departments and policymakers to create the systemic conditions that allow nature to thrive on private, public and protected lands.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-pad">
+    <div class="container">
+      <div class="text-center"><span class="eyebrow">What Drives Us</span><h2>Vision &amp; Mission</h2></div>
+      <div class="vm-grid">
+        <div class="vm-box vision"><h3>Our Vision</h3><p>A world where humans and nature coexist in enduring harmony — where healthy ecosystems support all living creatures in and around us.</p></div>
+        <div class="vm-box mission"><h3>Our Mission</h3><p>To protect, restore and steward the last remaining natural habitats through evidence-based science, meaningful community partnership and responsible policy engagement.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <section class="section-pad tint-bg">
+    <div class="container">
+      <span class="eyebrow">The People</span>
+      <h2>Meet the Team</h2>
+      <!--
+	  <div class="dev-note"><span class="dev-note-icon">⚙️</span><div><strong>Developer note:</strong> Reusable card component. Each card: square photo (natural outdoor crop, black T-shirt), full name, designation, expertise tags, bio. Content updated from KCT profile records.</div></div>
+	  -->
+      <div class="team-grid">
+        
+        <!-- Ramprasad -->
+        <div class="team-card">
+          <div class="team-photo"><img src="img/team/Ramprasad- PHoto.png" alt="Ramprasad"></div>
+          <div class="team-body">
+            <h3>Ramprasad</h3>
+            <p class="team-role">Nature Educator &amp; Trust Coordinator</p>
+            <div class="team-tags"><span class="tag">Amphibians</span><span class="tag">Sustainable Beekeeping</span><span class="tag">Native Flora</span></div>
+            <p>Naturalist, nature educator, and conservationist with 13+ years of experience working with Western Ghats amphibians and sustainable beekeeping. Co-founder of Adavi Nursery. At KCT, serves as a Nature Educator supporting amphibian research, beekeeping training, and trust activities.</p>
+          </div>
+        </div>
+
+        <!-- Guruprasad -->
+        <div class="team-card">
+          <div class="team-photo"><img src="img/team/Guruprasad.jpeg" alt="Guruprasad"></div>
+          <div class="team-body">
+            <h3>Guruprasad</h3>
+            <p class="team-role">Quality Systems &amp; Community Initiatives</p>
+            <div class="team-tags"><span class="tag">Organic Farming</span><span class="tag">Sustainable Livelihoods</span><span class="tag">Resource Mobilisation</span></div>
+            <p>Guruprasad is a nature enthusiast with roots in a farming community and a professional background as a results-driven Quality Systems professional. His connection with rural communities and interest in sustainable development have shaped his focus on exploring eco-friendly livelihood alternatives that can contribute to the economic well-being and long-term resilience of local communities.
+His areas of interest include organic farming, climate-resilient agriculture, and sustainable livelihood models, with an emphasis on approaches that strengthen the socio-economic resilience of farming and rural communities. He is particularly interested in developing practical and locally relevant models that integrate environmental sustainability with livelihood opportunities.
+</p><p>
+At KCT, Guruprasad contributes his professional expertise and community perspective towards developing and promoting eco-friendly models based on the principles of Reduce, Reuse, and Recycle, while encouraging sustainable practices that support both ecological conservation and community well-being. He also takes responsibility for identifying and exploring suitable funding opportunities, grants, and other resource-mobilisation options to support KCT’s ongoing and upcoming conservation, community, and sustainability initiatives.
+</p>
+          </div>
+        </div>
+
+        <!-- Raj Prasad -->
+        <div class="team-card">
+          <div class="team-photo"><img src="img/team/Raj Prasad.jpeg" alt="Raj Prasad"></div>
+          <div class="team-body">
+            <h3>Raj Prasad</h3>
+            <p class="team-role">Naturalist &amp; Habitat Restoration Lead</p>
+            <div class="team-tags"><span class="tag">Western Ghats Ecology</span><span class="tag">Myristica Swamps</span><span class="tag">Partnerships</span></div>
+            <p>Naturalist and software engineer with decades of experience exploring Western Ghats ecosystems. Plays an important role in critical habitat restoration, including Myristica swamp conservation, and exploring fundraising and partnership avenues for KCT.</p>
+          </div>
+        </div>
+
+        <!-- Nandakumar M. K. -->
+        <div class="team-card">
+          <div class="team-photo"><img src="img/team/NandaKumar.JPG" alt="Nandakumar M. K."></div>
+          <div class="team-body">
+            <h3>Nandakumar M. K.</h3>
+            <p class="team-role">Lead Ecologist &amp; Research Director</p>
+            <div class="team-tags"><span class="tag">Landscape Ecology</span><span class="tag">GIS &amp; Remote Sensing</span><span class="tag">Species Monitoring</span></div>
+            <p>Ecologist with 15 years of field research experience across the Western Ghats. Expertise spans landscape ecology, GIS, species monitoring, and ecological data analysis. Leads ecological research and restoration strategy at KCT, bridging science and on-ground action.</p>
+          </div>
+        </div>
+
+        <!-- Mohammed Ismail -->
+        <div class="team-card">
+          <div class="team-photo"><img src="img/team/Mohammed Ismail.jpeg" alt="Mohammed Ismail"></div>
+          <div class="team-body">
+            <h3>Mohammed Ismail</h3>
+            <p class="team-role">Wildlife Researcher &amp; Co-Founder</p>
+            <div class="team-tags"><span class="tag">Animal Behavior</span><span class="tag">Human-Wildlife Coexistence</span><span class="tag">Herpetology</span></div>
+            <p>Wildlife researcher and conservationist focused on animal behavior and human-wildlife interactions across India and Mexico. As Co-Founder, he builds evidence-based conservation projects, addresses human-wildlife coexistence, and communicates with funders.</p>
+          </div>
+        </div>
+
+        <!-- Prashanth S. -->
+        <div class="team-card">
+          <div class="team-photo"><img src="img/team/Prashanth.jpg" alt="Prashanth S."></div>
+          <div class="team-body">
+            <h3>Prashanth S.</h3>
+            <p class="team-role">Environmentalist &amp; Financial Administrator</p>
+            <div class="team-tags"><span class="tag">Wildlife Monitoring</span><span class="tag">Urban Forestry</span><span class="tag">Financial Operations</span></div>
+            <p>Environmentalist with experience in wildlife monitoring, HAC mitigation, Tiger/Elephant census, urban forestry, and wildlife rescue. Contributes field experience towards urban forestry programmes and administers KCT financial activities.</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+</div><!-- /page-about -->
+
+
+<!-- PAGE: PROJECTS -->
+<div id="page-projects" class="page">
+  <div class="page-hero">
+    <span class="eyebrow">On the Ground</span>
+    <h1>Our Work on the Ground</h1>
+    <p>Conservation rooted in science, shaped by local knowledge, and sustained through long-term partnerships.</p>
+  </div>
+
+  <section class="section-pad">
+    <div class="container">
+      <p class="section-intro">From restoring rare freshwater swamps and conserving sacred groves to advancing amphibian research, promoting sustainable livelihoods, and reconnecting people with nature through education — our work reflects a holistic approach to conservation across the Western Ghats and beyond.</p>
+      <div class="filter-tabs">
+        <button class="filter-tab active">All</button>
+        <button class="filter-tab">Habitat Restoration</button>
+        <button class="filter-tab">Sacred Grove Conservation</button>
+        <button class="filter-tab">Sustainable Beekeeping</button>
+        <button class="filter-tab">Urban Forestry</button>
+        <button class="filter-tab">Amphibian Research</button>
+        <button class="filter-tab">Biodiversity Research</button>
+        <button class="filter-tab">Conservation Education</button>
+      </div>
+
+      <!-- 3A: Habitat Restoration -->
+      <div class="project-block">
+        <div class="project-visual"><img src="img/03Myristica_swamp/03Myristica_swamp.jpeg" alt="Habitat Restoration — Myristica Swamp"></div>
+        <div class="project-text">
+          <span class="eyebrow">Habitat Restoration</span>
+          <h2>Habitat Restoration</h2>
+          <p>Healthy ecosystems are built over centuries, and restoring them requires patience, scientific understanding, and long-term commitment. While some landscapes recover naturally when protected from disturbance, others require carefully planned ecological restoration.</p>
+          <p>Our team combines ecological field surveys, historical records, published scientific literature, local ecological knowledge, and community consultations to establish restoration priorities. We collaborate closely with government agencies, researchers, and local communities throughout every stage.</p>
+          <p><strong>Myristica Swamp Focus:</strong> These ancient swamp ecosystems support highly specialized plant and animal communities found nowhere else on Earth. Our work focuses on restoring hydrological conditions, enhancing native vegetation, and rebuilding the complex relationships that define these unique ecosystems.</p>
+          <a href="#" class="btn btn-ghost">Learn More</a>
+        </div>
+      </div>
+
+      <!-- 3B: Sacred Grove Conservation -->
+      <div class="project-block reverse">
+        <div class="project-visual"><img src="img/05Sacred_Groove/05Sacred_Groove.jpeg" alt="Sacred Grove Conservation"></div>
+        <div class="project-text">
+          <span class="eyebrow">Sacred Grove Conservation</span>
+          <h2>Sacred Grove Conservation</h2>
+          <p>Sacred groves are living examples of how culture and conservation can coexist. Protected for generations through traditional beliefs and community stewardship, these forest patches preserve remarkable biodiversity and serve as important ecological refuges. Our work includes:</p>
+          <ul class="bulleted">
+            <li>Mapping and documenting sacred groves</li>
+            <li>Assessing ecological health and floral diversity</li>
+            <li>Enriching degraded groves with native species</li>
+            <li>Supporting long-term community stewardship</li>
+            <li>Collaborating with local institutions and the Forest Department</li>
+          </ul>
+          <p>We also promote community-driven models such as <strong>Nakshatra Vanas</strong> and <strong>Rashi Vanas</strong>, integrating traditional knowledge with modern conservation practices.</p>
+          <a href="#" class="btn btn-ghost">Learn More</a>
+        </div>
+      </div>
+
+      <!-- 3C: Beekeeping -->
+      <div class="project-block">
+        <div class="project-visual"><img src="img/04Sustainable_Beekeeping/04Sustainable_Beekeeping.JPG" alt="Sustainable Beekeeping & Livelihood Enhancement"></div>
+        <div class="project-text">
+          <span class="eyebrow">Sustainable Livelihoods</span>
+          <h2>Sustainable Beekeeping &amp; Livelihood Enhancement</h2>
+          <p>Healthy ecosystems and resilient communities are deeply interconnected. Sustainable livelihoods reduce pressure on natural forests while creating long-term incentives for conservation. KCT promotes sustainable beekeeping as a nature-positive livelihood. Responsible beekeeping:</p>
+          <ul class="bulleted">
+            <li>Enhances pollination and crop productivity</li>
+            <li>Supports forest regeneration</li>
+            <li>Creates sustainable income opportunities</li>
+            <li>Encourages communities to protect surrounding natural habitats</li>
+          </ul>
+          <p>Our programmes combine practical training, technical guidance, ecological awareness, and long-term mentoring.</p>
+          <a href="#" class="btn btn-ghost">Learn More</a>
+        </div>
+      </div>
+
+      <!-- 3D: Urban Forestry -->
+      <div class="project-block reverse">
+        <div class="project-visual"><img src="img/06Urban_Forestry/06Urban_Forestry.jpeg" alt="Urban Forestry & Native Afforestation"></div>
+        <div class="project-text">
+          <span class="eyebrow">Urban Forestry</span>
+          <h2>Urban Forestry &amp; Native Afforestation</h2>
+          <p>Trees connect fragmented landscapes, support wildlife, improve environmental health, and enrich human well-being. KCT works with landowners, farmers, schools, local governments, and communities to establish ecologically meaningful green spaces using native plant species. Our work includes:</p>
+          <ul class="bulleted">
+            <li>Native species selection and site-specific planting design</li>
+            <li>Habitat creation for birds, butterflies, mammals, and pollinators</li>
+            <li>Technical guidance for farmers</li>
+            <li>Institutional greening programmes</li>
+            <li>Long-term monitoring of ecological outcomes</li>
+          </ul>
+          <a href="#" class="btn btn-ghost">Learn More</a>
+        </div>
+      </div>
+
+      <!-- 3E: Amphibian Research -->
+      <div class="project-block">
+        <div class="project-visual"><img src="img/01Amphibians_Western_Ghats/01Amphibians_Western_Ghats.jpeg" alt="Amphibian Research & Conservation"></div>
+        <div class="project-text">
+          <span class="eyebrow">Amphibian Conservation</span>
+          <h2>Amphibian Research &amp; Conservation</h2>
+          <p>The Western Ghats is one of the world's richest centres of amphibian diversity, with many species found nowhere else on Earth. Amphibians are highly sensitive to environmental change, making them important indicators of ecosystem health. Our research includes:</p>
+          <ul class="bulleted">
+            <li>Species documentation and population monitoring</li>
+            <li>Breeding ecology studies</li>
+            <li>Habitat assessment and conservation planning</li>
+            <li>Long-term ecological monitoring</li>
+          </ul>
+          <p>Knowledge generated through these studies contributes directly to conservation planning and evidence-based habitat management.</p>
+          <a href="#" class="btn btn-ghost">Learn More</a>
+        </div>
+      </div>
+
+      <!-- 3F: Biodiversity Research -->
+      <div class="project-block reverse">
+        <div class="project-visual"><span class="img-icon">🔭</span><span>Field survey / research imagery</span></div>
+        <div class="project-text">
+          <span class="eyebrow">Scientific Research</span>
+          <h2>Biodiversity Research</h2>
+          <p>Scientific research underpins every conservation decision we make. By generating reliable ecological data, we strengthen conservation planning, inform policy, and contribute to the broader scientific understanding of the Western Ghats. Our work spans:</p>
+          <ul class="bulleted">
+            <li>Taxonomy and Conservation Biology</li>
+            <li>Population and Behavioural Ecology</li>
+            <li>Habitat Assessment and Landscape Ecology</li>
+            <li>Human–Wildlife Interactions</li>
+            <li>Ecological Monitoring and Modelling</li>
+          </ul>
+          <p>Findings are shared through scientific publications, technical reports, and collaborative partnerships.</p>
+          <a href="#" class="btn btn-ghost">Learn More</a>
+        </div>
+      </div>
+
+      <!-- 3G: Conservation Education -->
+      <div class="project-block">
+        <div class="project-visual"><img src="img/02Education_ outreach/02Education_ outreach.jpeg" alt="Conservation Education & Awareness"></div>
+        <div class="project-text">
+          <span class="eyebrow">Education &amp; Awareness</span>
+          <h2>Conservation Education &amp; Awareness</h2>
+          <p>Conservation succeeds when people understand, value, and actively participate in protecting nature. KCT develops engaging educational programmes that inspire curiosity and encourage responsible environmental stewardship among people of all ages. We organise:</p>
+          <ul class="bulleted">
+            <li>Nature education camps and biodiversity walks</li>
+            <li>School and college outreach</li>
+            <li>Citizen science initiatives</li>
+            <li>Workshops, public lectures, community awareness campaigns</li>
+            <li>World Environment Day and biodiversity events</li>
+          </ul>
+          <a href="#" class="btn btn-ghost">Learn More</a>
+        </div>
+      </div>
+
+    </div>
+  </section>
+</div><!-- /page-projects -->
+
+
+<!-- PAGE: GET INVOLVED -->
+<div id="page-get-involved" class="page">
+<div class="page-hero">
+    <span class="eyebrow">Join the Work</span>
+    <h1>Join the Work</h1>
+    <p>Whether you're a student, a scientist, a nature lover or a professional — there's a place for you at KCT.</p>
+    <p style="margin-top:14px;font-size:0.95rem;color:rgba(255,255,255,0.92)">Reach our team: <a href="mailto:contact@kaaduconservation.org" style="text-decoration:underline;text-underline-offset:3px">contact@kaaduconservation.org</a> · <a href="tel:+916362112753" style="text-decoration:underline;text-underline-offset:3px">+91 6362112753</a></p>
+  </div>
+
+  <section class="section-pad">
+    <div class="container">
+      <div class="involve-blocks">
+        <div class="involve-card">
+          <div class="involve-icon">🔬</div>
+          <h3>Certified Internship Programme</h3>
+          <p>A structured, long-term immersion in real conservation fieldwork. Interns are embedded in ongoing projects, collecting data, engaging with communities and contributing meaningfully to the work.</p>
+          <p><strong>Duration:</strong> 3 months to 1 year (project-dependent).</p>
+          <ul class="check-list">
+            <li>Certified internship completion letter from KCT</li>
+            <li>Hands-on field experience across research, restoration or outreach</li>
+            <li>Mentorship from experienced scientists and naturalists</li>
+            <li>Body of work — field data, reports, observations</li>
+          </ul>
+          <p style="font-size:0.85rem;color:var(--text-grey)"><strong>Requirements:</strong> Genuine interest in conservation, physical fitness, willingness to work in field conditions, signing of indemnity bond, commitment to full agreed duration.</p>
+          <a href="#" class="btn btn-ghost">Apply for an Internship</a>
+        <!--
+		<div class="dev-note" style="margin-top:18px"><span class="dev-note-icon">⚙️</span><small>Multi-step application form: Name, Age, Qualification, Area of Interest, Availability, Motivation (200 words max), CV upload.</small></div>
+        -->
+		</div>
+
+        <div class="involve-card">
+          <div class="involve-icon">🌿</div>
+          <h3>Certified Volunteer Programme</h3>
+          <p>Give 15 days to nature. Come back changed. Open to anyone 18+ who wants to contribute to active conservation work. Unpaid — but genuinely transformative.</p>
+          <p><strong>Duration:</strong> Minimum 15 days. Extensions welcome.</p>
+          <ul class="check-list">
+            <li>18 years of age or older</li>
+            <li>Minimum 15-day commitment</li>
+            <li>Indemnity bond required before participation</li>
+          </ul>
+          <p style="font-size:0.85rem;color:var(--text-grey)"><strong>Activities:</strong> Field surveys, restoration planting, community outreach, habitat monitoring and documentation.</p>
+          <p style="font-size:0.85rem;color:var(--text-grey)">All volunteers receive a KCT certificate on completion.</p>
+          <a href="#" class="btn btn-ghost">Sign Up to Volunteer</a>
+        </div>
+
+        <div class="involve-card">
+          <div class="involve-icon">💼</div>
+          <h3>Career Opportunities at KCT</h3>
+          <p>KCT hires talented, motivated individuals on a contract basis — rigorous thinkers as comfortable in the field as at a desk.</p>
+          <ul class="check-list">
+            <li>Research Associate</li>
+            <li>Education Officer</li>
+            <li>Programme Manager</li>
+            <li>Field Technician / Naturalist</li>
+          </ul>
+          <p style="font-size:0.85rem;color:var(--text-grey)">Positions announced as project needs arise. Advertised here and on social media.</p>
+          <a href="#" class="btn btn-ghost">View Current Openings</a>
+         <!--
+		 <div class="dev-note" style="margin-top:18px"><span class="dev-note-icon">⚙️</span><small>Build a job listings module that KCT can update without developer help. WordPress CPT or similar recommended.</small></div>
+		  -->
+        </div>
+      </div>
+      <div class="involve-page-contact">
+        Reach our team: <a href="mailto:contact@kaaduconservation.org">contact@kaaduconservation.org</a> · <a href="tel:+916362112753">+91 6362112753</a>
+      </div>
+    </div>
+  </section>
+</div><!-- /page-get-involved -->
+
+
+<!-- PAGE: NEWS & EVENTS -->
+<div id="page-news" class="page">
+  <div class="page-hero">
+    <span class="eyebrow">Updates from the Field</span>
+    <h1>News &amp; Events</h1>
+    <p>Stories, milestones, and events that shape our conservation journey.</p>
+  </div>
+
+  <section class="section-pad">
+    <div class="container">
+      <p class="section-intro">Stay connected with the latest from KAADU Conservation Trust — from field expeditions and restoration initiatives to community outreach, research updates, workshops, and environmental campaigns.</p>
+
+      <div class="tab-row">
+        <button class="tab-btn active" onclick="switchTab(this,'news-tab')">Latest News</button>
+        <button class="tab-btn" onclick="switchTab(this,'events-tab')">Events</button>
+      </div>
+
+      <div id="news-tab">
+        <h2 style="margin-bottom:16px">Latest News</h2>
+        <p style="color:var(--text-grey);margin-bottom:32px">Explore the latest developments from our conservation programmes, scientific discoveries, restoration projects, and collaborative initiatives.</p>
+        <div class="cards-grid-3">
+          <div class="card"><div class="card-image"><img src="img/03Myristica_swamp/03Myristica_swamp.jpeg" alt="News Article Title Goes Here"></div><div class="card-body"><p style="font-size:0.78rem;color:var(--text-grey);margin-bottom:6px">Date · Category</p><h3>News Article Title Goes Here</h3><p>Brief excerpt from the news item — one or two sentences that draw the reader in.</p><a href="#" class="card-link">Read More →</a></div></div>
+          <div class="card"><div class="card-image"><img src="img/05Sacred_Groove/05Sacred_Groove.jpeg" alt="News Article Title Goes Here"></div><div class="card-body"><p style="font-size:0.78rem;color:var(--text-grey);margin-bottom:6px">Date · Category</p><h3>News Article Title Goes Here</h3><p>Brief excerpt from the news item — one or two sentences that draw the reader in.</p><a href="#" class="card-link">Read More →</a></div></div>
+          <div class="card"><div class="card-image"><img src="img/01Amphibians_Western_Ghats/01Amphibians_Western_Ghats.jpeg" alt="News Article Title Goes Here"></div><div class="card-body"><p style="font-size:0.78rem;color:var(--text-grey);margin-bottom:6px">Date · Category</p><h3>News Article Title Goes Here</h3><p>Brief excerpt from the news item — one or two sentences that draw the reader in.</p><a href="#" class="card-link">Read More →</a></div></div>
+        </div>
+      <!--
+	  <div class="dev-note" style="margin-top:32px"><span class="dev-note-icon">⚙️</span><div>Cards: featured image, title, author, date, excerpt, Read More. Tag by topic: Wildlife | Plants | Community | Research | Policy. Archive past newsletters as downloadable PDFs.</div></div>
+		-->
+      </div>
+
+      <div id="events-tab" style="display:none">
+        <h2 style="margin-bottom:16px">Events</h2>
+        <p style="color:var(--text-grey);margin-bottom:32px">KCT organizes and participates in biodiversity walks, nature camps, workshops, seminars, tree-planting drives, and conservation campaigns — creating meaningful opportunities for people to connect with nature.</p>
+        <div class="cards-grid-3">
+          <div class="card"><div class="card-image"><img src="img/02Education_ outreach/02Education_ outreach.jpeg" alt="Event Name Goes Here"></div><div class="card-body"><p style="font-size:0.78rem;color:var(--text-grey);margin-bottom:6px">Date · Location</p><h3>Event Name Goes Here</h3><p>Brief description — what it is, who should join, what they'll gain.</p><a href="#" class="card-link">Details →</a></div></div>
+          <div class="card"><div class="card-image"><img src="img/04Sustainable_Beekeeping/04Sustainable_Beekeeping.JPG" alt="Event Name Goes Here"></div><div class="card-body"><p style="font-size:0.78rem;color:var(--text-grey);margin-bottom:6px">Date · Location</p><h3>Event Name Goes Here</h3><p>Brief description — what it is, who should join, what they'll gain.</p><a href="#" class="card-link">Details →</a></div></div>
+          <div class="card"><div class="card-image"><img src="img/06Urban_Forestry/06Urban_Forestry.jpeg" alt="Event Name Goes Here"></div><div class="card-body"><p style="font-size:0.78rem;color:var(--text-grey);margin-bottom:6px">Date · Location</p><h3>Event Name Goes Here</h3><p>Brief description — what it is, who should join, what they'll gain.</p><a href="#" class="card-link">Details →</a></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div><!-- /page-news -->
+
+
+<!-- PAGE: DONATE -->
+<div id="page-donate" class="page">
+  <div class="page-hero">
+    <span class="eyebrow">Support the Work</span>
+    <h1>Your Support Protects Forests</h1>
+    <p>Every rupee goes directly to field research, habitat restoration and community outreach — the three pillars of lasting conservation.</p>
+  </div>
+
+  <section class="section-pad">
+    <div class="container">
+      <div class="text-center">
+        <span class="eyebrow">Choose Your Impact</span>
+        <h2>Donation Tiers</h2>
+        <p class="section-intro" style="margin:0 auto">Suggested amounts to be confirmed by KCT.</p>
+      </div>
+      <div class="donate-tiers">
+        <div class="tier-card">
+          <div class="tier-badge">Supporter</div>
+          <h3>Supporter</h3>
+          <p>Funds one day of field monitoring by a KCT researcher.</p>
+          <a href="#" class="btn btn-ghost" style="width:100%;justify-content:center">Donate as Supporter</a>
+        </div>
+        <div class="tier-card featured">
+          <div class="tier-badge">Most Popular</div>
+          <h3>Conservationist</h3>
+          <p>Supports native plant sourcing and planting for a restoration site.</p>
+          <a href="#" class="btn btn-donate" style="width:100%;justify-content:center">Donate as Conservationist</a>
+        </div>
+        <div class="tier-card">
+          <div class="tier-badge">Guardian</div>
+          <h3>Guardian</h3>
+          <p>Sponsors a month of community outreach programming in a village.</p>
+          <a href="#" class="btn btn-ghost" style="width:100%;justify-content:center">Donate as Guardian</a>
+        </div>
+      </div>
+      <div style="text-align:center;margin-top:24px">
+        <a href="#" class="btn btn-primary">Give a Custom Amount →</a>
+      </div>
+      <div class="dev-note" style="margin-top:32px"><span class="dev-note-icon">⚙️</span><div>Integrate Razorpay (India) + Stripe (international). Offer: UPI, net banking, card, international card. Show secure payment badge prominently. Auto-send thank-you email on successful donation. KCT to confirm donation tier amounts.</div></div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <section class="section-pad tint-bg">
+    <div class="container">
+      <div class="text-center">
+        <span class="eyebrow">Transparency</span>
+        <h2>Where Does Your Money Go?</h2>
+        <p class="section-intro" style="margin:0 auto">KCT operates with a commitment to transparency. Donations fund direct conservation work.</p>
+      </div>
+      <div class="impact-grid">
+        <div class="impact-item"><div class="impact-icon"><img src="img/01Amphibians_Western_Ghats/01Amphibians_Western_Ghats.jpeg" alt="Field Research"></div><h4>Field Research</h4><p>Surveys, data collection, species monitoring</p></div>
+        <div class="impact-item"><div class="impact-icon"><img src="img/03Myristica_swamp/03Myristica_swamp.jpeg" alt="Habitat Restoration"></div><h4>Habitat Restoration</h4><p>Materials, planting, long-term monitoring</p></div>
+        <div class="impact-item"><div class="impact-icon"><img src="img/02Education_ outreach/02Education_ outreach.jpeg" alt="Community Outreach"></div><h4>Community Outreach</h4><p>Programmes, workshops, education</p></div>
+        <div class="impact-item"><div class="impact-icon">🎓</div><h4>Internships &amp; Volunteers</h4><p>Programme infrastructure and training</p></div>
+      </div>
+      <div class="dev-note" style="margin-top:32px"><span class="dev-note-icon">⚙️</span><div>Add pie chart or icon-based fund allocation breakdown once financial data available from KCT.</div></div>
+    </div>
+  </section>
+
+  <section class="section-pad-sm">
+    <div class="container">
+      <p style="font-size:0.9rem;color:var(--text-grey);max-width:680px">Donations to Kaadu Conservation Trust may be eligible for tax benefits under applicable law. Please consult your tax advisor. [Registration / 80G details to be inserted by KCT]</p>
+    </div>
+  </section>
+</div><!-- /page-donate -->
+
+
+<!-- PAGE: CONTACT -->
+<div id="page-contact" class="page">
+  <div class="page-hero">
+    <span class="eyebrow">Reach Us</span>
+    <h1>Get in Touch</h1>
+    <p>General enquiries, media, partnerships, collaboration requests.</p>
+  </div>
+
+  <section class="section-pad">
+    <div class="container">
+      <div class="contact-grid">
+        <div>
+		
+          <span class="eyebrow">Send a Message</span>
+          <h2>Contact Form</h2>
+		  <form action="https://formspree.io/f/mljnbjkv" method="POST" id="contactForm">
+          <div style="margin-top:28px">
+            <div class="form-group"><label>Full Name</label><input type="text" placeholder="Your full name"></div>
+            <div class="form-group"><label>Email Address</label><input type="email" placeholder="your@email.com"></div>
+            <div class="form-group">
+              <label>Subject</label>
+              <select><option>General Enquiry</option><option>Media</option><option>Partnership</option><option>Donation</option><option>Volunteer</option><option>Other</option></select>
+            </div>
+            <div class="form-group"><label>Message</label><textarea placeholder="Your message..."></textarea></div>
+            <button class="btn btn-primary">Send Message</button>
+          </div>
+		  </form>
+        </div>
+		
+        <div>
+          <div class="contact-info">
+            <h3>Other Ways to Reach Us</h3>
+            <div class="contact-row">
+              <div class="ci-icon">✉️</div>
+              <div><strong>Email</strong><span>contact@kaaduconservation.org</span></div>
+            </div>
+            <div class="contact-row">
+              <div class="ci-icon">📞</div>
+              <div><strong>Phone</strong><span>+91 6362112753</span></div>
+            </div>
+            <div class="contact-row">
+              <div class="ci-icon">📍</div>
+              <div><strong>Address</strong><span>220/B, 54th Cross, Rajajinagar 4th Block,<br>Bangalore North, Bangalore, Karnataka</span></div>
+            </div>
+            <p style="margin-top:24px;font-size:0.88rem;font-weight:600;color:var(--green-deep)">Follow Our Work</p>
+            <div class="social-row">
+              <a href="#" class="social-btn" title="Instagram">📷</a>
+              <a href="#" class="social-btn" title="Facebook">fb</a>
+              <a href="#" class="social-btn" title="Twitter/X">𝕏</a>
+              <a href="#" class="social-btn" title="YouTube">▶</a>
+            </div>
+            <p style="margin-top:16px;font-size:0.78rem;color:var(--text-grey)">Designer: Replace with brand-green SVG social icons linked to all active KCT handles.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div><!-- /page-contact -->
+
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="logo" onclick="showPage('home')">
+          <div class="logo-mark">K</div>
+          <div class="logo-text" style="color:var(--white)">Kaadu Conservation Trust<span style="color:rgba(255,255,255,0.45)">Western Ghats Field Science</span></div>
+        </div>
+        <p>Living in harmony with nature — one forest at a time.</p>
+        <!-- <a href="#" class="btn btn-donate" onclick="showPage('donate')" style="font-size:0.88rem">Donate Now</a> -->
+      </div>
+      <div class="footer-col">
+        <h5>Organisation</h5>
+        <ul>
+          <li><a href="#" onclick="showPage('about')">About KCT</a></li>
+          <li><a href="#" onclick="showPage('about')">Our Team</a></li>
+          <li><a href="#" onclick="showPage('about')">Vision &amp; Mission</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>Work</h5>
+        <ul>
+          <li><a href="#" onclick="showPage('projects')">Projects</a></li>
+          <li><a href="#" onclick="showPage('news')">News &amp; Events</a></li>
+          <li><a href="#" onclick="showPage('get-involved')">Get Involved</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>Connect</h5>
+        <ul>
+          <!-- <li><a href="#" onclick="showPage('donate')">Donate</a></li> -->
+          <li><a href="#" onclick="showPage('contact')">Contact</a></li>
+          <li><a href="mailto:contact@kaaduconservation.org">contact@kaaduconservation.org</a></li>
+          <li><a href="tel:+916362112753">+91 6362112753</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2027 Kaadu Conservation Trust. All rights reserved.</p>
+      <div class="footer-bottom-links">
+        <a href="#">Privacy Policy</a>
+        <a href="#">[Registration Number — to be added]</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  function updateActiveNav(id){
+    document.querySelectorAll('nav ul li a').forEach(function(link){
+      link.classList.toggle('active',link.getAttribute('data-page')===id);
+    });
+  }
+  function showPage(id){
+    document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+    var t=document.getElementById('page-'+id);
+    if(t){
+      t.classList.add('active');
+      updateActiveNav(id);
+      if(mobileOpen && window.innerWidth<900){toggleMobileMenu();}
+      window.scrollTo({top:0,behavior:'smooth'});
+    }
+  }
+  var mobileOpen=false;
+  function toggleMobileMenu(){
+    var nav=document.querySelector('nav');
+    mobileOpen=!mobileOpen;
+    if(mobileOpen){
+      Object.assign(nav.style,{position:'fixed',top:'68px',left:'0',right:'0',background:'white',padding:'16px 24px 24px',borderBottom:'1px solid #D4E8D4',boxShadow:'0 8px 24px rgba(0,0,0,0.08)',zIndex:'99'});
+      nav.querySelector('ul').style.cssText='display:flex;flex-direction:column;gap:4px';
+    }else{
+      nav.style.cssText='';
+      if(window.innerWidth<900)nav.querySelector('ul').style.display='none';
+    }
+  }
+  function switchTab(btn,tabId){
+    document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById('news-tab').style.display=tabId==='news-tab'?'block':'none';
+    document.getElementById('events-tab').style.display=tabId==='events-tab'?'block':'none';
+  }
+  document.querySelectorAll('.filter-tab').forEach(function(tab){
+    tab.addEventListener('click',function(){
+      document.querySelectorAll('.filter-tab').forEach(function(t){t.classList.remove('active');});
+      tab.classList.add('active');
+    });
+  });
+  window.addEventListener('resize',function(){
+    if(window.innerWidth>=900){
+      var nav=document.querySelector('nav');
+      nav.style.cssText='';
+      nav.querySelector('ul').style.cssText='';
+      mobileOpen=false;
+    }
+  });
+
+  /* DYNAMIC HERO SLIDING WINDOW SOLUTION */
+  var currentHeroSlide = 0;
+  var heroSlidesTrack = document.getElementById('hero-slides');
+  var heroDotsContainer = document.getElementById('hero-dots');
+  var heroSlideCount = heroSlidesTrack ? heroSlidesTrack.children.length : 0;
+  var heroAutoTimer = null;
+
+  function initHeroSlider() {
+    if (!heroSlidesTrack || !heroDotsContainer || heroSlideCount === 0) return;
+    
+    // Clear any existing dots to prevent duplication
+    heroDotsContainer.innerHTML = '';
+    
+    // Generate dots dynamically matching the exact number of slides present
+    for (var i = 0; i < heroSlideCount; i++) {
+      var dot = document.createElement('button');
+      dot.type = 'button';
+      dot.className = 'hero-dot' + (i === 0 ? ' active' : '');
+      dot.setAttribute('aria-label', 'Slide ' + (i + 1));
+      (function(index) {
+        dot.addEventListener('click', function() {
+          goToHeroSlide(index);
+        });
+      })(i);
+      heroDotsContainer.appendChild(dot);
+    }
+    renderHeroSlide();
+    resetHeroAutoSlide();
+  }
+
+  function renderHeroSlide() {
+    if (!heroSlidesTrack || !heroSlideCount) return;
+    heroSlidesTrack.style.transform = 'translateX(-' + (currentHeroSlide * 100) + '%)';
+    var dots = heroDotsContainer.querySelectorAll('.hero-dot');
+    dots.forEach(function(dot, idx) {
+      dot.classList.toggle('active', idx === currentHeroSlide);
+    });
+  }
+
+  function moveHeroSlide(step) {
+    if (!heroSlideCount) return;
+    currentHeroSlide = (currentHeroSlide + step + heroSlideCount) % heroSlideCount;
+    renderHeroSlide();
+    resetHeroAutoSlide();
+  }
+
+  function goToHeroSlide(index) {
+    if (!heroSlideCount) return;
+    currentHeroSlide = index;
+    renderHeroSlide();
+    resetHeroAutoSlide();
+  }
+
+  function resetHeroAutoSlide() {
+    if (heroAutoTimer) clearInterval(heroAutoTimer);
+    heroAutoTimer = setInterval(function() {
+      currentHeroSlide = (currentHeroSlide + 1) % heroSlideCount;
+      renderHeroSlide();
+    }, 5000);
+  }
+
+  var heroEl = document.getElementById('hero');
+  if (heroEl && heroSlideCount > 0) {
+    initHeroSlider();
+    heroEl.addEventListener('mouseenter', function() { if (heroAutoTimer) clearInterval(heroAutoTimer); });
+    heroEl.addEventListener('mouseleave', resetHeroAutoSlide);
+  }
+</script>
+</body>
+</html>
